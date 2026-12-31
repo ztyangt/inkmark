@@ -1,0 +1,1077 @@
+{
+  "id": "douyin",
+  "name": "抖音表情",
+  "count": 214,
+  "items": [
+    {
+      "file": "weixiao.webp",
+      "name": "微笑",
+      "code": "weixiao"
+    },
+    {
+      "file": "aimu.webp",
+      "name": "爱慕",
+      "code": "aimu"
+    },
+    {
+      "file": "liangdai.webp",
+      "name": "惊呆",
+      "code": "liangdai"
+    },
+    {
+      "file": "kuye.webp",
+      "name": "酷拽",
+      "code": "kuye"
+    },
+    {
+      "file": "koubi.webp",
+      "name": "抠鼻",
+      "code": "koubi"
+    },
+    {
+      "file": "liulei.webp",
+      "name": "流泪",
+      "code": "liulei"
+    },
+    {
+      "file": "wulian.webp",
+      "name": "捂脸",
+      "code": "wulian"
+    },
+    {
+      "file": "fanu.webp",
+      "name": "发怒",
+      "code": "fanu"
+    },
+    {
+      "file": "ziya.webp",
+      "name": "呲牙",
+      "code": "ziya"
+    },
+    {
+      "file": "gaxiao.webp",
+      "name": "尬笑",
+      "code": "gaxiao"
+    },
+    {
+      "file": "haixiu.webp",
+      "name": "害羞",
+      "code": "haixiu"
+    },
+    {
+      "file": "keai.webp",
+      "name": "可爱",
+      "code": "keai"
+    },
+    {
+      "file": "tianping.webp",
+      "name": "舔屏",
+      "code": "tianping"
+    },
+    {
+      "file": "kan.webp",
+      "name": "看",
+      "code": "kan"
+    },
+    {
+      "file": "xin.webp",
+      "name": "心",
+      "code": "xin"
+    },
+    {
+      "file": "bixin.webp",
+      "name": "比心",
+      "code": "bixin"
+    },
+    {
+      "file": "zan.webp",
+      "name": "赞",
+      "code": "zan"
+    },
+    {
+      "file": "guzhang.webp",
+      "name": "鼓掌",
+      "code": "guzhang"
+    },
+    {
+      "file": "qidao.webp",
+      "name": "祈祷",
+      "code": "qidao"
+    },
+    {
+      "file": "baobaoni.webp",
+      "name": "抱抱你",
+      "code": "baobaoni"
+    },
+    {
+      "file": "meigui.webp",
+      "name": "玫瑰",
+      "code": "meigui"
+    },
+    {
+      "file": "gangaliuhan.webp",
+      "name": "尴尬流汗",
+      "code": "gangaliuhan"
+    },
+    {
+      "file": "chuoshoushou.webp",
+      "name": "戳手手",
+      "code": "chuoshoushou"
+    },
+    {
+      "file": "xingxingyan.webp",
+      "name": "星星眼",
+      "code": "xingxingyan"
+    },
+    {
+      "file": "shamate.webp",
+      "name": "杀马特",
+      "code": "shamate"
+    },
+    {
+      "file": "huanglianganbei.webp",
+      "name": "黄脸干杯",
+      "code": "huanglianganbei"
+    },
+    {
+      "file": "baojinziji.webp",
+      "name": "抱紧自己",
+      "code": "baojinziji"
+    },
+    {
+      "file": "baibai.webp",
+      "name": "拜拜",
+      "code": "baibai"
+    },
+    {
+      "file": "rehuale.webp",
+      "name": "热化了",
+      "code": "rehuale"
+    },
+    {
+      "file": "huanglianqidao.webp",
+      "name": "黄脸祈祷",
+      "code": "huanglianqidao"
+    },
+    {
+      "file": "meng.webp",
+      "name": "懵",
+      "code": "meng"
+    },
+    {
+      "file": "jushou.webp",
+      "name": "举手",
+      "code": "jushou"
+    },
+    {
+      "file": "jiagongde.png",
+      "name": "加功德",
+      "code": "jiagongde"
+    },
+    {
+      "file": "tanshou.webp",
+      "name": "摊手",
+      "code": "tanshou"
+    },
+    {
+      "file": "wuyuliuhan.webp",
+      "name": "无语流汗",
+      "code": "wuyuliuhan"
+    },
+    {
+      "file": "xuhuohuaba.webp",
+      "name": "续火花吧",
+      "code": "xuhuohuaba"
+    },
+    {
+      "file": "dianhuo.webp",
+      "name": "点火",
+      "code": "dianhuo"
+    },
+    {
+      "file": "kuku.webp",
+      "name": "哭哭",
+      "code": "kuku"
+    },
+    {
+      "file": "tushexiaogou.webp",
+      "name": "吐舌小狗",
+      "code": "tushexiaogou"
+    },
+    {
+      "file": "songhua.webp",
+      "name": "送花",
+      "code": "songhua"
+    },
+    {
+      "file": "aixinshou.webp",
+      "name": "爱心手",
+      "code": "aixinshou"
+    },
+    {
+      "file": "tietie.webp",
+      "name": "贴贴",
+      "code": "tietie"
+    },
+    {
+      "file": "lingguangyishan.webp",
+      "name": "灵光一闪",
+      "code": "lingguangyishan"
+    },
+    {
+      "file": "ye.webp",
+      "name": "耶",
+      "code": "ye"
+    },
+    {
+      "file": "dalian.webp",
+      "name": "打脸",
+      "code": "dalian"
+    },
+    {
+      "file": "daxiao.webp",
+      "name": "大笑",
+      "code": "daxiao"
+    },
+    {
+      "file": "jizhi.webp",
+      "name": "机智",
+      "code": "jizhi"
+    },
+    {
+      "file": "songxin.webp",
+      "name": "送心",
+      "code": "songxin"
+    },
+    {
+      "file": "666.webp",
+      "name": "666",
+      "code": "666"
+    },
+    {
+      "file": "bizui.webp",
+      "name": "闭嘴",
+      "code": "bizui"
+    },
+    {
+      "file": "laikanwo.webp",
+      "name": "来看我",
+      "code": "laikanwo"
+    },
+    {
+      "file": "yiqijiayou.webp",
+      "name": "一起加油",
+      "code": "yiqijiayou"
+    },
+    {
+      "file": "haqian.webp",
+      "name": "哈欠",
+      "code": "haqian"
+    },
+    {
+      "file": "zhenliang.webp",
+      "name": "震惊",
+      "code": "zhenliang"
+    },
+    {
+      "file": "yun.webp",
+      "name": "晕",
+      "code": "yun"
+    },
+    {
+      "file": "shuai.webp",
+      "name": "衰",
+      "code": "shuai"
+    },
+    {
+      "file": "kun.webp",
+      "name": "困",
+      "code": "kun"
+    },
+    {
+      "file": "what.webp",
+      "name": "what",
+      "code": "what"
+    },
+    {
+      "file": "qibuchengsheng.webp",
+      "name": "泣不成声",
+      "code": "qibuchengsheng"
+    },
+    {
+      "file": "xiaoguzhang.webp",
+      "name": "小鼓掌",
+      "code": "xiaoguzhang"
+    },
+    {
+      "file": "dajinya.webp",
+      "name": "大金牙",
+      "code": "dajinya"
+    },
+    {
+      "file": "touxiao.webp",
+      "name": "偷笑",
+      "code": "touxiao"
+    },
+    {
+      "file": "shihua.webp",
+      "name": "石化",
+      "code": "shihua"
+    },
+    {
+      "file": "sikao.webp",
+      "name": "思考",
+      "code": "sikao"
+    },
+    {
+      "file": "tuxie.webp",
+      "name": "吐血",
+      "code": "tuxie"
+    },
+    {
+      "file": "kelian.webp",
+      "name": "可怜",
+      "code": "kelian"
+    },
+    {
+      "file": "xu.webp",
+      "name": "嘘",
+      "code": "xu"
+    },
+    {
+      "file": "piezui.webp",
+      "name": "撇嘴",
+      "code": "piezui"
+    },
+    {
+      "file": "xiaoku.webp",
+      "name": "笑哭",
+      "code": "xiaoku"
+    },
+    {
+      "file": "jianxiao.webp",
+      "name": "奸笑",
+      "code": "jianxiao"
+    },
+    {
+      "file": "deyi.webp",
+      "name": "得意",
+      "code": "deyi"
+    },
+    {
+      "file": "hanxiao.webp",
+      "name": "憨笑",
+      "code": "hanxiao"
+    },
+    {
+      "file": "huaixiao.webp",
+      "name": "坏笑",
+      "code": "huaixiao"
+    },
+    {
+      "file": "zhuakuang.webp",
+      "name": "抓狂",
+      "code": "zhuakuang"
+    },
+    {
+      "file": "leiben.webp",
+      "name": "泪奔",
+      "code": "leiben"
+    },
+    {
+      "file": "qian.webp",
+      "name": "钱",
+      "code": "qian"
+    },
+    {
+      "file": "kongju.webp",
+      "name": "恐惧",
+      "code": "kongju"
+    },
+    {
+      "file": "xiao.webp",
+      "name": "笑",
+      "code": "xiao"
+    },
+    {
+      "file": "kuaikule.webp",
+      "name": "快哭了",
+      "code": "kuaikule"
+    },
+    {
+      "file": "fanbaiyan.webp",
+      "name": "傲慢",
+      "code": "fanbaiyan"
+    },
+    {
+      "file": "hufen.webp",
+      "name": "互粉",
+      "code": "hufen"
+    },
+    {
+      "file": "woxiangjingjing.webp",
+      "name": "我想静静",
+      "code": "woxiangjingjing"
+    },
+    {
+      "file": "weiqu.webp",
+      "name": "委屈",
+      "code": "weiqu"
+    },
+    {
+      "file": "bishi.webp",
+      "name": "鄙视",
+      "code": "bishi"
+    },
+    {
+      "file": "feiwen.webp",
+      "name": "飞吻",
+      "code": "feiwen"
+    },
+    {
+      "file": "zaijian.webp",
+      "name": "再见",
+      "code": "zaijian"
+    },
+    {
+      "file": "ziweibiezou.webp",
+      "name": "紫薇别走",
+      "code": "ziweibiezou"
+    },
+    {
+      "file": "tingge.webp",
+      "name": "听歌",
+      "code": "tingge"
+    },
+    {
+      "file": "qiubaobao.webp",
+      "name": "求抱抱",
+      "code": "qiubaobao"
+    },
+    {
+      "file": "zhoudongyudeningshi.webp",
+      "name": "绝望的凝视",
+      "code": "zhoudongyudeningshi"
+    },
+    {
+      "file": "masichundeweixiao.webp",
+      "name": "不失礼貌的微笑",
+      "code": "masichundeweixiao"
+    },
+    {
+      "file": "bukan.webp",
+      "name": "不看",
+      "code": "bukan"
+    },
+    {
+      "file": "liekai.webp",
+      "name": "裂开",
+      "code": "liekai"
+    },
+    {
+      "file": "ganfanren.webp",
+      "name": "干饭人",
+      "code": "ganfanren"
+    },
+    {
+      "file": "qingzhu.webp",
+      "name": "庆祝",
+      "code": "qingzhu"
+    },
+    {
+      "file": "tushe.webp",
+      "name": "吐舌",
+      "code": "tushe"
+    },
+    {
+      "file": "daiwugu.webp",
+      "name": "呆无辜",
+      "code": "daiwugu"
+    },
+    {
+      "file": "baiyan.webp",
+      "name": "白眼",
+      "code": "baiyan"
+    },
+    {
+      "file": "zhutou.webp",
+      "name": "猪头",
+      "code": "zhutou"
+    },
+    {
+      "file": "lengmo.webp",
+      "name": "冷漠",
+      "code": "lengmo"
+    },
+    {
+      "file": "anzhongguancha.webp",
+      "name": "暗中观察",
+      "code": "anzhongguancha"
+    },
+    {
+      "file": "erha.webp",
+      "name": "二哈",
+      "code": "erha"
+    },
+    {
+      "file": "caigou.webp",
+      "name": "菜狗",
+      "code": "caigou"
+    },
+    {
+      "file": "heilian.webp",
+      "name": "黑脸",
+      "code": "heilian"
+    },
+    {
+      "file": "zhankaishuoshuo.webp",
+      "name": "展开说说",
+      "code": "zhankaishuoshuo"
+    },
+    {
+      "file": "mifenggou.webp",
+      "name": "蜜蜂狗",
+      "code": "mifenggou"
+    },
+    {
+      "file": "huangchaiquan.webp",
+      "name": "柴犬",
+      "code": "huangchaiquan"
+    },
+    {
+      "file": "motou.webp",
+      "name": "摸头",
+      "code": "motou"
+    },
+    {
+      "file": "zhoumei.webp",
+      "name": "皱眉",
+      "code": "zhoumei"
+    },
+    {
+      "file": "cahan.webp",
+      "name": "擦汗",
+      "code": "cahan"
+    },
+    {
+      "file": "honglian.webp",
+      "name": "红脸",
+      "code": "honglian"
+    },
+    {
+      "file": "zuoguilian.webp",
+      "name": "做鬼脸",
+      "code": "zuoguilian"
+    },
+    {
+      "file": "qiang.webp",
+      "name": "强",
+      "code": "qiang"
+    },
+    {
+      "file": "ruhua.webp",
+      "name": "如花",
+      "code": "ruhua"
+    },
+    {
+      "file": "tu.webp",
+      "name": "吐",
+      "code": "tu"
+    },
+    {
+      "file": "liangxi.webp",
+      "name": "惊喜",
+      "code": "liangxi"
+    },
+    {
+      "file": "qiaoda.webp",
+      "name": "敲打",
+      "code": "qiaoda"
+    },
+    {
+      "file": "fendou.webp",
+      "name": "奋斗",
+      "code": "fendou"
+    },
+    {
+      "file": "tucaihong.webp",
+      "name": "吐彩虹",
+      "code": "tucaihong"
+    },
+    {
+      "file": "daku.webp",
+      "name": "大哭",
+      "code": "daku"
+    },
+    {
+      "file": "heiha.webp",
+      "name": "嘿哈",
+      "code": "heiha"
+    },
+    {
+      "file": "jingkong.webp",
+      "name": "惊恐",
+      "code": "jingkong"
+    },
+    {
+      "file": "jiong.webp",
+      "name": "囧",
+      "code": "jiong"
+    },
+    {
+      "file": "nanguo.webp",
+      "name": "难过",
+      "code": "nanguo"
+    },
+    {
+      "file": "xieyan.webp",
+      "name": "斜眼",
+      "code": "xieyan"
+    },
+    {
+      "file": "yinxian.webp",
+      "name": "阴险",
+      "code": "yinxian"
+    },
+    {
+      "file": "youxian.webp",
+      "name": "悠闲",
+      "code": "youxian"
+    },
+    {
+      "file": "zhouma.webp",
+      "name": "咒骂",
+      "code": "zhouma"
+    },
+    {
+      "file": "chiguaqunzhong.webp",
+      "name": "吃瓜群众",
+      "code": "chiguaqunzhong"
+    },
+    {
+      "file": "lvmaozi.webp",
+      "name": "绿帽子",
+      "code": "lvmaozi"
+    },
+    {
+      "file": "gannubuganyan.webp",
+      "name": "敢怒不敢言",
+      "code": "gannubuganyan"
+    },
+    {
+      "file": "qiuqiule.webp",
+      "name": "求求了",
+      "code": "qiuqiule"
+    },
+    {
+      "file": "yanhanrelei.webp",
+      "name": "眼含热泪",
+      "code": "yanhanrelei"
+    },
+    {
+      "file": "tanqi.webp",
+      "name": "叹气",
+      "code": "tanqi"
+    },
+    {
+      "file": "haokaixin.webp",
+      "name": "好开心",
+      "code": "haokaixin"
+    },
+    {
+      "file": "bushiba.webp",
+      "name": "不是吧",
+      "code": "bushiba"
+    },
+    {
+      "file": "jugong.webp",
+      "name": "鞠躬",
+      "code": "jugong"
+    },
+    {
+      "file": "tangping.webp",
+      "name": "躺平",
+      "code": "tangping"
+    },
+    {
+      "file": "jiuzhuandachang.webp",
+      "name": "九转大肠",
+      "code": "jiuzhuandachang"
+    },
+    {
+      "file": "bunibuxiang.webp",
+      "name": "不你不想",
+      "code": "bunibuxiang"
+    },
+    {
+      "file": "yitouluanma.webp",
+      "name": "一头乱麻",
+      "code": "yitouluanma"
+    },
+    {
+      "file": "kisskiss.webp",
+      "name": "kisskiss",
+      "code": "kisskiss"
+    },
+    {
+      "file": "nibudaxing.webp",
+      "name": "你不大行",
+      "code": "nibudaxing"
+    },
+    {
+      "file": "omg.webp",
+      "name": "噢买尬",
+      "code": "omg"
+    },
+    {
+      "file": "dangji.webp",
+      "name": "宕机",
+      "code": "dangji"
+    },
+    {
+      "file": "kuse.webp",
+      "name": "苦涩",
+      "code": "kuse"
+    },
+    {
+      "file": "chengqiangluolei.webp",
+      "name": "逞强落泪",
+      "code": "chengqiangluolei"
+    },
+    {
+      "file": "huanglianqiujiwei.webp",
+      "name": "求机位-黄脸",
+      "code": "huanglianqiujiwei"
+    },
+    {
+      "file": "qiujiwei3.webp",
+      "name": "求机位3",
+      "code": "qiujiwei3"
+    },
+    {
+      "file": "jingxuan.webp",
+      "name": "点赞",
+      "code": "jingxuan"
+    },
+    {
+      "file": "jingxuanzan.webp",
+      "name": "精选",
+      "code": "jingxuanzan"
+    },
+    {
+      "file": "jiayou.webp",
+      "name": "加油",
+      "code": "jiayou"
+    },
+    {
+      "file": "pengquan.webp",
+      "name": "碰拳",
+      "code": "pengquan"
+    },
+    {
+      "file": "ok.webp",
+      "name": "ok",
+      "code": "ok"
+    },
+    {
+      "file": "jizhang.webp",
+      "name": "击掌",
+      "code": "jizhang"
+    },
+    {
+      "file": "zuoshang.webp",
+      "name": "左上",
+      "code": "zuoshang"
+    },
+    {
+      "file": "woshou.webp",
+      "name": "握手",
+      "code": "woshou"
+    },
+    {
+      "file": "baoquan.webp",
+      "name": "抱拳",
+      "code": "baoquan"
+    },
+    {
+      "file": "gouyin.webp",
+      "name": "勾引",
+      "code": "gouyin"
+    },
+    {
+      "file": "quantou.webp",
+      "name": "拳头",
+      "code": "quantou"
+    },
+    {
+      "file": "ruo.webp",
+      "name": "弱",
+      "code": "ruo"
+    },
+    {
+      "file": "shengli.webp",
+      "name": "胜利",
+      "code": "shengli"
+    },
+    {
+      "file": "youbian.webp",
+      "name": "右边",
+      "code": "youbian"
+    },
+    {
+      "file": "zuobian.webp",
+      "name": "左边",
+      "code": "zuobian"
+    },
+    {
+      "file": "kiss.webp",
+      "name": "kiss",
+      "code": "kiss"
+    },
+    {
+      "file": "shangxin.webp",
+      "name": "伤心",
+      "code": "shangxin"
+    },
+    {
+      "file": "diaoxie.webp",
+      "name": "凋谢",
+      "code": "diaoxie"
+    },
+    {
+      "file": "fennu.webp",
+      "name": "愤怒",
+      "code": "fennu"
+    },
+    {
+      "file": "laji.webp",
+      "name": "垃圾",
+      "code": "laji"
+    },
+    {
+      "file": "pijiu.webp",
+      "name": "啤酒",
+      "code": "pijiu"
+    },
+    {
+      "file": "kafei.webp",
+      "name": "咖啡",
+      "code": "kafei"
+    },
+    {
+      "file": "dangao.webp",
+      "name": "蛋糕",
+      "code": "dangao"
+    },
+    {
+      "file": "liwu.webp",
+      "name": "礼物",
+      "code": "liwu"
+    },
+    {
+      "file": "sahua.webp",
+      "name": "派对",
+      "code": "sahua"
+    },
+    {
+      "file": "jiayi.webp",
+      "name": "加一",
+      "code": "jiayi"
+    },
+    {
+      "file": "jianyi.webp",
+      "name": "减一",
+      "code": "jianyi"
+    },
+    {
+      "file": "okk.webp",
+      "name": "okk",
+      "code": "okk"
+    },
+    {
+      "file": "V5.webp",
+      "name": "V5",
+      "code": "V5"
+    },
+    {
+      "file": "jue.webp",
+      "name": "绝",
+      "code": "jue"
+    },
+    {
+      "file": "geili.webp",
+      "name": "给力",
+      "code": "geili"
+    },
+    {
+      "file": "hongbao.webp",
+      "name": "红包",
+      "code": "hongbao"
+    },
+    {
+      "file": "shi.webp",
+      "name": "便便",
+      "code": "shi"
+    },
+    {
+      "file": "fa.webp",
+      "name": "发",
+      "code": "fa"
+    },
+    {
+      "file": "18jin.webp",
+      "name": "18禁",
+      "code": "18jin"
+    },
+    {
+      "file": "zhadan.webp",
+      "name": "炸弹",
+      "code": "zhadan"
+    },
+    {
+      "file": "xigua.webp",
+      "name": "西瓜",
+      "code": "xigua"
+    },
+    {
+      "file": "jiajitui.webp",
+      "name": "加鸡腿",
+      "code": "jiajitui"
+    },
+    {
+      "file": "wozhua.webp",
+      "name": "握爪",
+      "code": "wozhua"
+    },
+    {
+      "file": "taiyang.webp",
+      "name": "太阳",
+      "code": "taiyang"
+    },
+    {
+      "file": "yueliang.webp",
+      "name": "月亮",
+      "code": "yueliang"
+    },
+    {
+      "file": "geiguile.webp",
+      "name": "给跪了",
+      "code": "geiguile"
+    },
+    {
+      "file": "jiaolv.webp",
+      "name": "蕉绿",
+      "code": "jiaolv"
+    },
+    {
+      "file": "zhaxin.webp",
+      "name": "扎心",
+      "code": "zhaxin"
+    },
+    {
+      "file": "hugua.webp",
+      "name": "胡瓜",
+      "code": "hugua"
+    },
+    {
+      "file": "dacall.webp",
+      "name": "打call",
+      "code": "dacall"
+    },
+    {
+      "file": "shuanq.webp",
+      "name": "栓Q",
+      "code": "shuanq"
+    },
+    {
+      "file": "xuehua.webp",
+      "name": "雪花",
+      "code": "xuehua"
+    },
+    {
+      "file": "shengdanshu.webp",
+      "name": "圣诞树",
+      "code": "shengdanshu"
+    },
+    {
+      "file": "pinganguo.webp",
+      "name": "平安果",
+      "code": "pinganguo"
+    },
+    {
+      "file": "shengdanmao.webp",
+      "name": "圣诞帽",
+      "code": "shengdanmao"
+    },
+    {
+      "file": "qiqiu.webp",
+      "name": "气球",
+      "code": "qiqiu"
+    },
+    {
+      "file": "yanhua.webp",
+      "name": "烟花",
+      "code": "yanhua"
+    },
+    {
+      "file": "fu.webp",
+      "name": "福",
+      "code": "fu"
+    },
+    {
+      "file": "candy.webp",
+      "name": "candy",
+      "code": "candy"
+    },
+    {
+      "file": "tanghulu.webp",
+      "name": "糖葫芦",
+      "code": "tanghulu"
+    },
+    {
+      "file": "bianpao.webp",
+      "name": "鞭炮",
+      "code": "bianpao"
+    },
+    {
+      "file": "yuanbao.webp",
+      "name": "元宝",
+      "code": "yuanbao"
+    },
+    {
+      "file": "denglong.webp",
+      "name": "灯笼",
+      "code": "denglong"
+    },
+    {
+      "file": "jinli.webp",
+      "name": "锦鲤",
+      "code": "jinli"
+    },
+    {
+      "file": "qiaokeli.webp",
+      "name": "巧克力",
+      "code": "qiaokeli"
+    },
+    {
+      "file": "jiezhi.webp",
+      "name": "戒指",
+      "code": "jiezhi"
+    },
+    {
+      "file": "bangbangtang.webp",
+      "name": "棒棒糖",
+      "code": "bangbangtang"
+    },
+    {
+      "file": "zhifeiji.webp",
+      "name": "纸飞机",
+      "code": "zhifeiji"
+    },
+    {
+      "file": "zongzi.webp",
+      "name": "粽子",
+      "code": "zongzi"
+    }
+  ]
+}

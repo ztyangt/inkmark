@@ -1,0 +1,85 @@
+:host {
+  display: block;
+  flex: 0 0 auto;
+  font-family: var(--ink-font-sans, system-ui, sans-serif);
+  color: var(--ink-statusbar-color, var(--ink-text-muted, #8b949e));
+  font-size: var(--ink-statusbar-font-size, 11px);
+}
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ink-statusbar-gap, 12px);
+  height: var(--ink-statusbar-height, 26px);
+  padding: var(--ink-statusbar-padding, 0 12px);
+  background: var(--ink-statusbar-bg, var(--ink-toolbar-bg, var(--ink-bg-elevated, #ffffff)));
+  border-top: 1px solid var(--ink-statusbar-border, var(--ink-border, rgba(15, 23, 42, 0.09)));
+  white-space: nowrap;
+  overflow: hidden;
+}
+.status-left,
+.status-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.status-left {
+  gap: 6px;
+}
+.status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-statusbar-dot-color, var(--ink-success, #16a34a));
+  flex: 0 0 auto;
+}
+.status-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status-item {
+  font-variant-numeric: tabular-nums;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--ink-statusbar-height, 26px) - 4px);
+  min-height: 20px;
+  min-width: 32px;
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--ink-statusbar-badge-radius, 4px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.status-badge[hidden] {
+  display: none;
+}
+.status-badge:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.status-badge.active,
+.status-badge.active:hover {
+  color: var(--ink-statusbar-badge-active-color, var(--ink-primary, #2563eb));
+  background: var(--ink-statusbar-badge-active-bg, color-mix(in srgb, var(--ink-primary, #2563eb) 11%, transparent));
+}
+
+/* 页脚内置项隐藏 / 自定义插件项 */
+.statusbar [hidden] {
+  display: none !important;
+}
+.status-custom-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: inherit;
+}

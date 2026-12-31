@@ -1,0 +1,132 @@
+{
+  "id": "douyin-large",
+  "name": "抖音大表情",
+  "count": 25,
+  "items": [
+    {
+      "file": "xuhuohua.png",
+      "name": "续火花",
+      "code": "xuhuohua"
+    },
+    {
+      "file": "bixin.png",
+      "name": "比心",
+      "code": "bixin"
+    },
+    {
+      "file": "huimieboshu.webp",
+      "name": "毁灭博士",
+      "code": "huimieboshu"
+    },
+    {
+      "file": "leishen.webp",
+      "name": "雷神",
+      "code": "leishen"
+    },
+    {
+      "file": "shidifu.webp",
+      "name": "史蒂夫",
+      "code": "shidifu"
+    },
+    {
+      "file": "chijiaozi.webp",
+      "name": "吃饺子",
+      "code": "chijiaozi"
+    },
+    {
+      "file": "zaiganma.png",
+      "name": "在干嘛",
+      "code": "zaiganma"
+    },
+    {
+      "file": "xiaosi.png",
+      "name": "笑死",
+      "code": "xiaosi"
+    },
+    {
+      "file": "male.png",
+      "name": "麻了",
+      "code": "male"
+    },
+    {
+      "file": "tangping.png",
+      "name": "躺平",
+      "code": "tangping"
+    },
+    {
+      "file": "yaoshaizi.webp",
+      "name": "摇骰子",
+      "code": "yaoshaizi"
+    },
+    {
+      "file": "caiquan.webp",
+      "name": "猜拳",
+      "code": "caiquan"
+    },
+    {
+      "file": "kaixin.png",
+      "name": "开心",
+      "code": "kaixin"
+    },
+    {
+      "file": "hai.png",
+      "name": "嗨",
+      "code": "hai"
+    },
+    {
+      "file": "chuipaopao.png",
+      "name": "吹泡泡",
+      "code": "chuipaopao"
+    },
+    {
+      "file": "heirenwenhao.png",
+      "name": "黑人问号",
+      "code": "heirenwenhao"
+    },
+    {
+      "file": "zaoshanghao.png",
+      "name": "早上好",
+      "code": "zaoshanghao"
+    },
+    {
+      "file": "wanshanghao.png",
+      "name": "晚上好",
+      "code": "wanshanghao"
+    },
+    {
+      "file": "zaodianshui.png",
+      "name": "早点睡",
+      "code": "zaodianshui"
+    },
+    {
+      "file": "aixin.webp",
+      "name": "爱心",
+      "code": "aixin"
+    },
+    {
+      "file": "bianbian.webp",
+      "name": "便便",
+      "code": "bianbian"
+    },
+    {
+      "file": "chuoyichuo.png",
+      "name": "戳一戳",
+      "code": "chuoyichuo"
+    },
+    {
+      "file": "juele.png",
+      "name": "绝了",
+      "code": "juele"
+    },
+    {
+      "file": "yiyue.png",
+      "name": "已阅",
+      "code": "yiyue"
+    },
+    {
+      "file": "shengrizhufu.png",
+      "name": "生日祝福",
+      "code": "shengrizhufu"
+    }
+  ]
+}

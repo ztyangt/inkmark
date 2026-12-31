@@ -1,0 +1,53 @@
+/**
+ * 编辑器全局滚动条样式（Element Plus el-scrollbar 风格）
+ *
+ * 统一应用于所有 Shadow DOM 中的内部滚动容器（大纲列表、表情包选择卡片、
+ * 命令面板、菜单、代码块、表格预览等）：
+ * - 滑块宽/高 6px，距边 2px，圆角 4px（::-webkit-scrollbar 轨道 10px + 2px 透明边框）
+ * - 滑块颜色取自 --ink-text-secondary（对应 --el-text-color-secondary），
+ *   默认透明度 0.3、悬停 0.5，过渡 0.3s
+ * - Firefox 使用 scrollbar-width: thin + scrollbar-color 近似实现
+ * - 主滚动容器（.cm-scroller / .ink-reading-host）由 src/editor/scrollbar.ts
+ *   挂载同款自定义 bar（支持淡入淡出与拖拽），此处规则不覆盖其隐藏原生滚动条的设置
+ */
+
+:host {
+  --ink-sb-size: 6px;
+  --ink-sb-inset: 2px;
+  --ink-sb-radius: 4px;
+  --ink-sb-opacity: 0.3;
+  --ink-sb-hover-opacity: 0.5;
+  --ink-sb-enter-duration: 340ms;
+  --ink-sb-leave-duration: 120ms;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink-sb-bg-color, var(--ink-text-secondary, #57606a)) 30%, transparent) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: calc(var(--ink-sb-size, 6px) + var(--ink-sb-inset, 2px) * 2);
+  height: calc(var(--ink-sb-size, 6px) + var(--ink-sb-inset, 2px) * 2);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: var(--ink-sb-inset, 2px) solid transparent;
+  border-radius: calc(var(--ink-sb-radius, 4px) + var(--ink-sb-inset, 2px));
+  background: var(--ink-sb-bg-color, var(--ink-text-secondary, #57606a)) padding-box;
+  opacity: var(--ink-sb-opacity, 0.3);
+  transition: opacity 0.3s ease, background-color 0.3s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  opacity: var(--ink-sb-hover-opacity, 0.5);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

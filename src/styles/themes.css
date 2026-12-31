@@ -1,0 +1,475 @@
+/**
+ * InkMark 主题变量与默认主题
+ *
+ * 设计约定：
+ * 1. 组件仅内置一套默认主题：`ink-theme-default`（清爽浅色）。
+ * 2. 其他主题全部由使用者自定义：传入任意顶层 class 名（例如 `my-theme`），
+ *    并在全局 CSS 中定义同名 class 的 `--ink-*` 变量即可，无需修改组件内部样式。
+ *      .my-theme {
+ *        --ink-bg: #101923;
+ *        --ink-text: #e6f1fb;
+ *        --ink-primary: #38bdf8;
+ *        --ink-primary-soft: rgba(56, 189, 248, 0.16);
+ *      }
+ *    <ink-mark theme="my-theme"></ink-mark>
+ * 3. 每个主题 class 的变量作用域彼此独立；切换 class 会立即生效。
+ *    （theme 会同时加在宿主 <ink-mark> 与内部根容器 .ink-root 上）
+ * 4. 也可以只覆盖部分变量，其余变量使用各组件中的 fallback 值。
+ * 5. 此文件同时内联在组件 Shadow DOM 中，并通过 `inkmark/themes.css` 导出。
+ */
+
+/* ================================================================== */
+/* 唯一内置主题：默认主题（清爽浅色 · 蓝色强调）                          */
+/* ================================================================== */
+
+.ink-theme-default {
+  /* 原生控件与浏览器 UI 明暗模式（自定义深色主题可设为 dark） */
+  --ink-color-scheme: light;
+
+  /* 字体与排版 */
+  --ink-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --ink-font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  --ink-font-size: 16px;
+  --ink-line-height: 1.8;
+  --ink-content-width: 820px;
+  --ink-outline-width: 224px;
+  --ink-toolbar-height: 52px;
+  --ink-statusbar-height: 28px;
+  --ink-radius: 10px;
+  --ink-radius-sm: 7px;
+  --ink-radius-lg: 14px;
+
+  /* 背景与文字：干净的白色画布 + 中性灰层级 */
+  --ink-bg: #ffffff;
+  --ink-bg-elevated: #ffffff;
+  --ink-bg-subtle: rgba(15, 23, 42, 0.045);
+  --ink-text: #1f2328;
+  --ink-text-secondary: #57606a;
+  --ink-text-muted: #8b949e;
+
+  /* 边框与阴影 */
+  --ink-border: rgba(15, 23, 42, 0.09);
+  --ink-border-strong: rgba(15, 23, 42, 0.18);
+  --ink-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  /* 主色与状态色：克制的蓝色强调 + 语义色 */
+  --ink-primary: #2563eb;
+  --ink-primary-hover: #1d4ed8;
+  --ink-primary-soft: rgba(37, 99, 235, 0.09);
+  --ink-on-primary: #ffffff;
+  --ink-success: #16a34a;
+  --ink-warning: #d97706;
+  --ink-danger: #dc2626;
+
+  /* 选区与搜索 */
+  --ink-selection: rgba(37, 99, 235, 0.16);
+  --ink-active-line: color-mix(in srgb, var(--ink-primary, #5b7bd5) 8%, transparent);
+  --ink-search-match: rgba(250, 204, 21, 0.45);
+  --ink-search-match-active: rgba(250, 204, 21, 0.85);
+
+  /* 内容块 */
+  --ink-code-bg: #f7f9fc;
+  --ink-code-header-bg: #eef2f7;
+  --ink-code-border: rgba(15, 23, 42, 0.08);
+  --ink-code-lang: #64748b;
+  --ink-code-text: #24292f;
+  --ink-code-max-height: 420px;
+  --ink-code-max-width: 100%;
+  /* 文章标题块/摘要区/正文之间的克制的分隔线 */
+  --ink-article-divider: rgba(15, 23, 42, 0.06);
+  /* 文章标题块（可选，独立于正文内容区） */
+  --ink-title-color: var(--ink-text);
+  --ink-title-placeholder: var(--ink-text-muted);
+  --ink-title-font-size: calc(var(--ink-font-size, 16px) * 1.75);
+  --ink-title-weight: 700;
+  /* 文章摘要区（可选，独立于正文内容区） */
+  --ink-abstract-color: var(--ink-text-secondary);
+  --ink-abstract-placeholder: var(--ink-text-muted);
+  --ink-abstract-font-size: 14px;
+  --ink-abstract-weight: 400;
+  --ink-abstract-max-height: 220px;
+  --ink-abstract-collapsed-height: 3.5em;
+  --ink-abstract-toggle-color: var(--ink-text-muted);
+  --ink-inline-code-bg: rgba(175, 184, 193, 0.22);
+  --ink-inline-code-text: #b4421f;
+  --ink-quote-bg: rgba(91, 123, 213, 0.055);
+  --ink-quote-border: #9db6d4;
+  --ink-quote-color: color-mix(in srgb, var(--ink-text-secondary, #57606a) 88%, var(--ink-text, #1f2328));
+  --ink-mark-bg: #ffef9e;
+  --ink-table-header-bg: #f3f6fb;
+  --ink-table-border: rgba(15, 23, 42, 0.09);
+
+  /* 工具栏与面板 */
+  --ink-toolbar-bg: #ffffff;
+  --ink-panel-bg: #fafafa;
+
+  /* Callout：默认的 15 种类型主色 */
+  --ink-callout-note: #448aff;
+  --ink-callout-abstract: #00b0ff;
+  --ink-callout-info: #00b8d4;
+  --ink-callout-todo: #00b8d4;
+  --ink-callout-tip: #00bfa5;
+  --ink-callout-success: #00c853;
+  --ink-callout-question: #64dd17;
+  --ink-callout-warning: #ff9100;
+  --ink-callout-failure: #ff5252;
+  --ink-callout-danger: #ff1744;
+  --ink-callout-bug: #f50057;
+  --ink-callout-example: #7c4dff;
+  --ink-callout-quote: #9e9e9e;
+  --ink-callout-important: #8957e5;
+  --ink-callout-caution: #da3633;
+
+  /* 语法高亮：GitHub Light 风格的克制配色 */
+  --ink-syn-keyword: #cf222e;
+  --ink-syn-string: #0a3069;
+  --ink-syn-comment: #6e7781;
+  --ink-syn-number: #0550ae;
+  --ink-syn-type: #953800;
+  --ink-syn-function: #8250df;
+  --ink-syn-property: #0550ae;
+  --ink-syn-tag: #116329;
+  --ink-syn-operator: #57606a;
+  --ink-syn-meta: #6e7781;
+  --ink-syn-heading: #1f2328;
+  --ink-syn-link: #0969da;
+
+  /* ================= 界面块样式变量（均可在主题 class / customCss 中覆盖） ================= */
+  /* 布局外壳与留白 */
+  --ink-root-bg: var(--ink-bg);
+  --ink-root-color: var(--ink-text);
+  --ink-root-border: var(--ink-border);
+  --ink-root-border-width: 1px;
+  --ink-root-radius: var(--ink-radius-lg);
+  --ink-main-bg: var(--ink-bg);
+  --ink-reading-bg: var(--ink-main-bg);
+  --ink-reading-color: var(--ink-text);
+  --ink-reading-padding: 36px 0 88px;
+  --ink-handle-gutter: 44px;
+  --ink-rail-gutter: 44px;
+  --ink-outline-bg: #fafbfc;
+  --ink-outline-border: var(--ink-border);
+  --ink-outline-head-border: var(--ink-border);
+  --ink-outline-float-bg: var(--ink-bg-elevated);
+  --ink-outline-float-border: var(--ink-border);
+  --ink-outline-radius: var(--ink-radius);
+  --ink-outline-shadow: var(--ink-shadow);
+  --ink-outline-drawer-bg: var(--ink-outline-bg);
+  --ink-outline-backdrop-bg: rgba(20, 26, 22, 0.34);
+  --ink-outline-backdrop-blur: 1px;
+  --ink-outline-reveal-color: var(--ink-text-secondary);
+  --ink-outline-reveal-hover-bg: var(--ink-bg-subtle);
+  --ink-outline-reveal-hover-color: var(--ink-text);
+
+  /* 大纲列表 */
+  --ink-outline-title-color: var(--ink-text-muted);
+  --ink-outline-item-color: var(--ink-text-secondary);
+  --ink-outline-item-padding: 5px 8px;
+  --ink-outline-item-radius: var(--ink-radius-sm);
+  --ink-outline-item-hover-bg: var(--ink-bg-subtle);
+  --ink-outline-item-hover-color: var(--ink-text);
+  --ink-outline-item-active-bg: var(--ink-primary-soft);
+  --ink-outline-item-active-color: var(--ink-primary);
+  --ink-outline-item-active-weight: 600;
+  --ink-outline-level1-color: var(--ink-text);
+  --ink-outline-level1-weight: 600;
+  --ink-outline-list-padding: 0 6px 12px;
+  --ink-outline-empty-color: var(--ink-text-muted);
+
+  /* 章节刻度条 */
+  --ink-rail-width: 36px;
+  --ink-rail-offset: 6px;
+  --ink-rail-max-height-margin: 6rem;
+  --ink-rail-tick-color: var(--ink-text-secondary);
+  --ink-rail-tick-active-color: var(--ink-primary);
+  --ink-rail-hover-color: var(--ink-text);
+  --ink-rail-border: var(--ink-border);
+  --ink-rail-popover-bg: var(--ink-bg-elevated);
+  --ink-rail-hover-bg: var(--ink-bg-subtle);
+  --ink-rail-popover-shadow: var(--ink-shadow);
+  --ink-rail-tick-base: 12px;
+  --ink-rail-tick-grow: 8px;
+  --ink-rail-popover-width: 272px;
+  --ink-rail-panel-radius: var(--ink-radius);
+  --ink-rail-popover-radius: var(--ink-radius);
+
+  /* 工具栏与子菜单：悬浮圆角条（参考腾讯文档：分组 + 细分隔线 + 淡阴影） */
+  --ink-toolbar-bg: #ffffff;
+  --ink-toolbar-border: transparent;
+  --ink-toolbar-border-width: 0px;
+  --ink-toolbar-radius: 8px;
+  --ink-toolbar-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 3px 10px rgba(15, 23, 42, 0.04);
+  --ink-toolbar-inset: 6px 10px;
+  --ink-toolbar-padding: 0 10px;
+  --ink-toolbar-color: var(--ink-text-secondary);
+  --ink-toolbar-separator: color-mix(in srgb, var(--ink-text) 12%, transparent);
+  --ink-toolbar-btn-radius: 4px;
+  --ink-toolbar-btn-color: var(--ink-text-secondary);
+  --ink-toolbar-btn-hover-bg: color-mix(in srgb, var(--ink-text) 7%, transparent);
+  --ink-toolbar-btn-hover-color: var(--ink-text);
+  --ink-toolbar-focus-ring: var(--ink-primary);
+  --ink-toolbar-btn-active-bg: color-mix(in srgb, var(--ink-primary) 10%, transparent);
+  --ink-toolbar-btn-active-color: var(--ink-primary);
+  --ink-toolbar-menu-bg: var(--ink-bg-elevated);
+  --ink-toolbar-menu-border: transparent;
+  --ink-toolbar-menu-radius: 6px;
+  --ink-toolbar-menu-shadow: var(--ink-shadow);
+  --ink-toolbar-menu-color: var(--ink-text);
+  --ink-toolbar-menu-hover-bg: var(--ink-bg-subtle);
+  --ink-toolbar-menu-active-color: var(--ink-text);
+
+  /* 页脚（状态栏） */
+  --ink-statusbar-bg: var(--ink-toolbar-bg);
+  --ink-statusbar-color: var(--ink-text-muted);
+  --ink-statusbar-border: var(--ink-border);
+  --ink-statusbar-padding: 0 12px;
+  --ink-statusbar-gap: 12px;
+  --ink-statusbar-font-size: 11px;
+  --ink-statusbar-dot-color: var(--ink-success);
+  --ink-statusbar-badge-radius: 4px;
+  --ink-statusbar-badge-active-color: var(--ink-primary);
+  --ink-statusbar-badge-active-bg: color-mix(in srgb, var(--ink-primary) 11%, transparent);
+
+  /* 搜索面板 */
+  --ink-search-bg: var(--ink-bg-elevated);
+  --ink-search-border: var(--ink-border);
+  --ink-search-radius: var(--ink-radius);
+  --ink-search-shadow: var(--ink-shadow);
+  --ink-search-padding: 8px;
+  --ink-search-gap: 6px;
+  --ink-search-min-width: 310px;
+  --ink-search-color: var(--ink-text);
+  --ink-search-input-bg: var(--ink-bg);
+  --ink-search-input-border: var(--ink-border);
+  --ink-search-input-color: var(--ink-text);
+  --ink-search-input-radius: var(--ink-radius-sm);
+  --ink-search-focus-color: var(--ink-primary);
+  --ink-search-focus-ring: var(--ink-primary-soft);
+  --ink-search-btn-color: var(--ink-text-secondary);
+  --ink-search-btn-radius: var(--ink-radius-sm);
+  --ink-search-btn-hover-bg: var(--ink-bg-subtle);
+  --ink-search-btn-hover-color: var(--ink-text);
+  --ink-search-btn-active-bg: var(--ink-primary-soft);
+  --ink-search-btn-active-color: var(--ink-primary);
+
+  /* 遮罩与浮层（命令面板 / 选择器 / 对话弹窗共用） */
+  --ink-backdrop: rgba(20, 18, 15, 0.28);
+  --ink-backdrop-blur: 2px;
+  --ink-overlay-bg: var(--ink-bg-elevated);
+  --ink-overlay-border: transparent;
+  --ink-overlay-radius: 6px;
+  --ink-overlay-shadow: 0 20px 56px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  /* 命令面板 */
+  --ink-palette-width: 560px;
+  --ink-palette-max-height: 460px;
+  --ink-palette-bg: var(--ink-bg-elevated);
+  --ink-palette-border: transparent;
+  --ink-palette-radius: 6px;
+  --ink-palette-shadow: var(--ink-overlay-shadow);
+  --ink-palette-item-hover-bg: var(--ink-bg-subtle);
+  --ink-palette-item-active-bg: var(--ink-primary-soft);
+  --ink-palette-item-active-color: var(--ink-primary);
+  --ink-palette-key-bg: var(--ink-bg-subtle);
+  --ink-palette-key-color: var(--ink-text-muted);
+  --ink-palette-foot-color: var(--ink-text-muted);
+
+  /* AI 助手：对话弹窗（扁平无边框、小圆角，由工具栏按钮打开） */
+  --ink-ai-dialog-width: 404px;
+  --ink-ai-dialog-height: 580px;
+  --ink-ai-dialog-min-width: 320px;
+  --ink-ai-dialog-min-height: 360px;
+  --ink-ai-dock-min-width: 320px;
+  --ink-ai-dock-max-width: 640px;
+  --ink-ai-dialog-bg: var(--ink-bg-elevated);
+  --ink-ai-dialog-radius: 6px;
+  --ink-ai-dialog-shadow: 0 -8px 28px -8px rgba(15, 23, 42, 0.1), 0 20px 48px -16px rgba(15, 23, 42, 0.24), 0 6px 16px -8px rgba(15, 23, 42, 0.14);
+  --ink-ai-head-bg: var(--ink-bg-elevated);
+  --ink-ai-head-border: color-mix(in srgb, var(--ink-text) 8%, transparent);
+  --ink-ai-title-color: var(--ink-text);
+  --ink-ai-messages-gap: 24px;
+  --ink-ai-messages-bg: var(--ink-bg-elevated);
+  --ink-ai-empty-icon-color: var(--ink-primary);
+  --ink-ai-empty-icon-bg: var(--ink-primary-soft);
+  --ink-ai-assistant-avatar-bg: var(--ink-primary-soft);
+  --ink-ai-assistant-avatar-color: var(--ink-primary);
+  --ink-ai-user-bubble-bg: var(--ink-primary-soft);
+  --ink-ai-user-bubble-color: var(--ink-text);
+  --ink-ai-user-bubble-radius: 6px 6px 2px 6px;
+  --ink-ai-assistant-bubble-bg: var(--ink-bg-subtle);
+  --ink-ai-assistant-bubble-radius: 2px 6px 6px 6px;
+  --ink-ai-caret: var(--ink-primary);
+  --ink-ai-action-bg: transparent;
+  --ink-ai-action-color: var(--ink-text-muted);
+  --ink-ai-action-radius: 4px;
+  --ink-ai-chip-bg: var(--ink-bg-subtle);
+  --ink-ai-chip-color: var(--ink-text-secondary);
+  --ink-ai-chip-hover-color: var(--ink-primary);
+  --ink-ai-chip-hover-bg: var(--ink-primary-soft);
+  --ink-ai-chip-radius: 4px;
+  --ink-ai-input-bg: var(--ink-bg-elevated);
+  --ink-ai-input-focus-bg: var(--ink-bg-elevated);
+  --ink-ai-input-radius: 10px;
+  --ink-ai-input-shadow: 0 -8px 22px -8px rgba(15, 23, 42, 0.05), 0 4px 10px -6px rgba(15, 23, 42, 0.1), 0 0 18px 0 rgba(15, 23, 42, 0.08);
+  --ink-ai-input-focus-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-primary) 55%, transparent), 0 0 0 3px color-mix(in srgb, var(--ink-primary) 12%, transparent), 0 -8px 22px -8px rgba(15, 23, 42, 0.05), 0 4px 10px -6px rgba(15, 23, 42, 0.1), 0 0 18px 0 rgba(15, 23, 42, 0.08);
+  --ink-ai-send-bg: var(--ink-primary);
+  --ink-ai-send-hover-bg: var(--ink-primary-hover);
+  --ink-ai-send-color: var(--ink-on-primary);
+  --ink-ai-send-radius: 6px;
+  --ink-ai-send-shadow: 0 4px 10px -4px color-mix(in srgb, var(--ink-primary) 55%, transparent);
+  --ink-ai-send-hover-shadow: 0 6px 14px -5px color-mix(in srgb, var(--ink-primary) 65%, transparent);
+
+  /* 斜杠命令菜单 */
+  --ink-slash-bg: var(--ink-menu-bg);
+  --ink-slash-border: transparent;
+  --ink-slash-radius: var(--ink-menu-radius);
+  --ink-slash-shadow: var(--ink-menu-shadow);
+  --ink-slash-item-radius: var(--ink-radius-sm);
+  --ink-slash-item-hover-bg: var(--ink-menu-item-hover-bg);
+  --ink-slash-item-active-bg: var(--ink-menu-item-active-bg);
+  --ink-slash-item-active-color: var(--ink-menu-item-active-color);
+  --ink-slash-desc-color: var(--ink-text-muted);
+
+  /* 选择器 / 输入弹窗（表情、表格、文本提示） */
+  --ink-picker-bg: var(--ink-overlay-bg);
+  --ink-picker-border: transparent;
+  --ink-picker-radius: var(--ink-overlay-radius);
+  --ink-picker-shadow: var(--ink-overlay-shadow);
+  --ink-picker-input-bg: var(--ink-bg-subtle);
+  --ink-picker-input-border: transparent;
+  --ink-picker-input-color: var(--ink-text);
+  --ink-picker-input-radius: 4px;
+  --ink-picker-cell-border: transparent;
+  --ink-picker-cell-radius: 3px;
+  --ink-picker-cell-active-bg: var(--ink-primary);
+  --ink-picker-cell-active-border: transparent;
+  --ink-picker-btn-bg: var(--ink-bg-subtle);
+  --ink-picker-btn-border: transparent;
+  --ink-picker-btn-color: var(--ink-text);
+  --ink-picker-btn-radius: 4px;
+  --ink-picker-btn-hover-bg: color-mix(in srgb, var(--ink-text) 9%, transparent);
+  --ink-picker-primary-bg: var(--ink-primary);
+  --ink-picker-primary-color: var(--ink-on-primary);
+  --ink-picker-primary-hover-bg: var(--ink-primary-hover);
+
+  /* 表情选择器尺寸与行内图片表情大小 */
+  --ink-emoji-panel-width: 500px;
+  --ink-emoji-panel-max-height: 560px;
+  --ink-emoji-cell-size: 44px;
+  --ink-emoji-image-size: 1.6em;
+
+  /* 右键菜单 / 块菜单 */
+  --ink-menu-bg: var(--ink-bg-elevated);
+  --ink-menu-border: transparent;
+  --ink-menu-radius: 6px;
+  --ink-menu-shadow: var(--ink-shadow);
+  --ink-menu-padding: 5px;
+  --ink-menu-min-width: 232px;
+  --ink-menu-color: var(--ink-text);
+  --ink-menu-item-color: var(--ink-text-secondary);
+  --ink-menu-item-padding: 6px 8px;
+  --ink-menu-item-radius: 6px;
+  --ink-menu-item-hover-bg: var(--ink-bg-subtle);
+  --ink-menu-item-hover-color: var(--ink-text);
+  --ink-menu-item-active-bg: var(--ink-primary-soft);
+  --ink-menu-item-active-color: var(--ink-primary);
+  --ink-menu-quick-size: 30px;
+  --ink-menu-shortcut-color: var(--ink-text-muted);
+  --ink-menu-separator: var(--ink-border);
+
+  /* 块手柄 / 拖拽指示 / 框选 / 块菜单 */
+  --ink-block-handle-size: 18px;
+  --ink-block-handle-height: 20px;
+  --ink-block-handle-radius: 4px;
+  --ink-block-handle-color: var(--ink-text-muted);
+  --ink-block-handle-opacity: 0.65;
+  --ink-block-handle-hover-bg: var(--ink-bg-subtle);
+  --ink-block-handle-hover-color: var(--ink-primary);
+  --ink-block-drop-color: var(--ink-primary);
+  --ink-block-drop-height: 2px;
+  --ink-marquee-border: var(--ink-primary);
+  --ink-marquee-bg: var(--ink-primary-soft);
+  --ink-marquee-radius: 2px;
+  --ink-block-menu-bg: var(--ink-bg-elevated);
+  --ink-block-menu-border: transparent;
+  --ink-block-menu-radius: 6px;
+  --ink-block-menu-shadow: var(--ink-shadow);
+  --ink-block-menu-min-width: 118px;
+  --ink-block-menu-padding: 4px;
+  --ink-block-menu-hover-bg: var(--ink-primary-soft);
+  --ink-block-menu-hover-color: var(--ink-primary);
+
+  /* 内容块：各类块的上下间距（实时预览用 padding 实现，避免 CodeMirror 高度图偏移） */
+  --ink-block-space: 0.75em;
+  --ink-block-space-sm: 0.5em;
+  /* 正文段落间距（阅读模式 p 上下 margin） */
+  --ink-paragraph-gap: 1.2em;
+  /* 图片块（单张照片） */
+  --ink-image-radius: 6px;
+  --ink-image-block-bg: var(--ink-bg-subtle);
+  --ink-image-max-height: 560px;
+  /* 内容块：引用 / Callout / 代码 / 表格（字号与颜色变量见上方） */
+  --ink-quote-padding: 0 16px;
+  --ink-quote-border-width: 3px;
+  --ink-block-radius: 6px;
+  --ink-quote-radius: 6px;
+  /* Callout 背景默认由各自 --ink-callout-* 主色推导；需要统一覆盖时在主题中定义 --ink-callout-bg / --ink-callout-bg-strong */
+  --ink-callout-radius: 6px;
+  --ink-code-radius: 6px;
+  --ink-video-radius: 6px;
+  --ink-video-block-bg: var(--ink-bg-subtle);
+  --ink-video-bg: #0f172a;
+  --ink-video-max-height: 560px;
+  --ink-video-accent: color-mix(in srgb, var(--ink-primary) 55%, #ffffff);
+  --ink-video-control-color: rgba(255, 255, 255, 0.94);
+  --ink-code-header-height: 36px;
+  --ink-table-bg: var(--ink-bg-elevated);
+  --ink-table-radius: 6px;
+  --ink-table-cell-padding: 10px 14px;
+  --ink-table-cell-min-width: 68px;
+
+  /* 纯展示阅读器（ink-mark-reader）：内容区与可灵活定制的大纲 */
+  --ink-reader-bg: var(--ink-bg);
+  --ink-reader-content-padding: 36px 24px 88px;
+  --ink-reader-heading-offset: 20px;
+  --ink-reader-outline-width: 240px;
+  --ink-reader-outline-gap: 32px;
+  --ink-reader-outline-bg: transparent;
+  --ink-reader-outline-border: transparent;
+  --ink-reader-outline-border-width: 0px;
+  --ink-reader-outline-radius: var(--ink-radius);
+  --ink-reader-outline-padding: 0;
+  --ink-reader-outline-sticky-top: 0px;
+  --ink-reader-outline-max-height: calc(100vh - 24px);
+  --ink-reader-outline-title-color: var(--ink-text-muted);
+  --ink-reader-outline-title-size: 12px;
+  --ink-reader-outline-title-weight: 600;
+  --ink-reader-outline-title-letter-spacing: 0.06em;
+  --ink-reader-outline-title-transform: uppercase;
+  --ink-reader-outline-count-color: var(--ink-text-muted);
+  --ink-reader-outline-count-opacity: 0.75;
+  --ink-reader-outline-list-gap: 1px;
+  --ink-reader-outline-item-bg: transparent;
+  --ink-reader-outline-item-color: var(--ink-text-secondary);
+  --ink-reader-outline-item-hover-bg: var(--ink-bg-subtle);
+  --ink-reader-outline-item-hover-color: var(--ink-text);
+  --ink-reader-outline-item-active-bg: var(--ink-primary-soft);
+  --ink-reader-outline-item-active-color: var(--ink-primary);
+  --ink-reader-outline-item-active-weight: 600;
+  --ink-reader-outline-item-padding: 5px 10px;
+  --ink-reader-outline-item-radius: 4px;
+  --ink-reader-outline-item-size: 13px;
+  --ink-reader-outline-item-weight: 400;
+  --ink-reader-outline-item-line-height: 1.5;
+  --ink-reader-outline-indent-base: 10px;
+  --ink-reader-outline-indent: 14px;
+  --ink-reader-outline-level-1: var(--ink-reader-outline-indent-base);
+  --ink-reader-outline-level-2: calc(var(--ink-reader-outline-indent-base) + var(--ink-reader-outline-indent));
+  --ink-reader-outline-level-3: calc(var(--ink-reader-outline-indent-base) + var(--ink-reader-outline-indent) * 2);
+  --ink-reader-outline-level-4: calc(var(--ink-reader-outline-indent-base) + var(--ink-reader-outline-indent) * 3);
+  --ink-reader-outline-level-5: calc(var(--ink-reader-outline-indent-base) + var(--ink-reader-outline-indent) * 4);
+  --ink-reader-outline-level-6: calc(var(--ink-reader-outline-indent-base) + var(--ink-reader-outline-indent) * 5);
+  --ink-reader-outline-empty-color: var(--ink-text-muted);
+  --ink-reader-outline-focus-ring: var(--ink-primary);
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <title>InkMark</title>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#F6F1E7"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="50.5" stroke="#14110D" stroke-opacity="0.12" stroke-width="3"/>
+  <path d="M58 184V76H84L128 135L172 76H198V184H174V112L142 160H114L82 112V184Z" fill="#14120F"/>
+  <circle cx="194" cy="64" r="12" fill="#FF5A3C"/>
+</svg>

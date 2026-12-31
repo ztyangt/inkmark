@@ -1,0 +1,35 @@
+import type { InkMarkEmojiGroup } from 'inkmark';
+
+/** 抖音大表情（带名称的插图表情）：图片位于 docs/public/emoji/douyin-large，清单见同目录 manifest.json */
+export const DOUYIN_LARGE_EMOJI_GROUP: InkMarkEmojiGroup = {
+  id: 'douyin-large',
+  name: '抖音大表情',
+  icon: "/emoji/douyin-large/xuhuohua.png",
+  items: [
+    { name: "续火花", url: "/emoji/douyin-large/xuhuohua.png", code: "xuhuohua", keywords: "抖音 大表情 续火花 xuhuohua" },
+    { name: "比心", url: "/emoji/douyin-large/bixin.png", code: "bixin", keywords: "抖音 大表情 比心 bixin" },
+    { name: "毁灭博士", url: "/emoji/douyin-large/huimieboshu.webp", code: "huimieboshu", keywords: "抖音 大表情 毁灭博士 huimieboshu" },
+    { name: "雷神", url: "/emoji/douyin-large/leishen.webp", code: "leishen", keywords: "抖音 大表情 雷神 leishen" },
+    { name: "史蒂夫", url: "/emoji/douyin-large/shidifu.webp", code: "shidifu", keywords: "抖音 大表情 史蒂夫 shidifu" },
+    { name: "吃饺子", url: "/emoji/douyin-large/chijiaozi.webp", code: "chijiaozi", keywords: "抖音 大表情 吃饺子 chijiaozi" },
+    { name: "在干嘛", url: "/emoji/douyin-large/zaiganma.png", code: "zaiganma", keywords: "抖音 大表情 在干嘛 zaiganma" },
+    { name: "笑死", url: "/emoji/douyin-large/xiaosi.png", code: "xiaosi", keywords: "抖音 大表情 笑死 xiaosi" },
+    { name: "麻了", url: "/emoji/douyin-large/male.png", code: "male", keywords: "抖音 大表情 麻了 male" },
+    { name: "躺平", url: "/emoji/douyin-large/tangping.png", code: "tangping", keywords: "抖音 大表情 躺平 tangping" },
+    { name: "摇骰子", url: "/emoji/douyin-large/yaoshaizi.webp", code: "yaoshaizi", keywords: "抖音 大表情 摇骰子 yaoshaizi" },
+    { name: "猜拳", url: "/emoji/douyin-large/caiquan.webp", code: "caiquan", keywords: "抖音 大表情 猜拳 caiquan" },
+    { name: "开心", url: "/emoji/douyin-large/kaixin.png", code: "kaixin", keywords: "抖音 大表情 开心 kaixin" },
+    { name: "嗨", url: "/emoji/douyin-large/hai.png", code: "hai", keywords: "抖音 大表情 嗨 hai" },
+    { name: "吹泡泡", url: "/emoji/douyin-large/chuipaopao.png", code: "chuipaopao", keywords: "抖音 大表情 吹泡泡 chuipaopao" },
+    { name: "黑人问号", url: "/emoji/douyin-large/heirenwenhao.png", code: "heirenwenhao", keywords: "抖音 大表情 黑人问号 heirenwenhao" },
+    { name: "早上好", url: "/emoji/douyin-large/zaoshanghao.png", code: "zaoshanghao", keywords: "抖音 大表情 早上好 zaoshanghao" },
+    { name: "晚上好", url: "/emoji/douyin-large/wanshanghao.png", code: "wanshanghao", keywords: "抖音 大表情 晚上好 wanshanghao" },
+    { name: "早点睡", url: "/emoji/douyin-large/zaodianshui.png", code: "zaodianshui", keywords: "抖音 大表情 早点睡 zaodianshui" },
+    { name: "爱心", url: "/emoji/douyin-large/aixin.webp", code: "aixin", keywords: "抖音 大表情 爱心 aixin" },
+    { name: "便便", url: "/emoji/douyin-large/bianbian.webp", code: "bianbian", keywords: "抖音 大表情 便便 bianbian" },
+    { name: "戳一戳", url: "/emoji/douyin-large/chuoyichuo.png", code: "chuoyichuo", keywords: "抖音 大表情 戳一戳 chuoyichuo" },
+    { name: "绝了", url: "/emoji/douyin-large/juele.png", code: "juele", keywords: "抖音 大表情 绝了 juele" },
+    { name: "已阅", url: "/emoji/douyin-large/yiyue.png", code: "yiyue", keywords: "抖音 大表情 已阅 yiyue" },
+    { name: "生日祝福", url: "/emoji/douyin-large/shengrizhufu.png", code: "shengrizhufu", keywords: "抖音 大表情 生日祝福 shengrizhufu" },
+  ],
+};

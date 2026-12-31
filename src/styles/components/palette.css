@@ -1,0 +1,151 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  font-family: var(--ink-font-sans, system-ui, sans-serif);
+  color: var(--ink-text, #1f2328);
+}
+.palette-backdrop {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--ink-backdrop, rgba(20, 18, 15, 0.28));
+  backdrop-filter: blur(var(--ink-backdrop-blur, 2px));
+  pointer-events: auto;
+}
+.palette-backdrop[hidden] {
+  display: none;
+}
+.palette {
+  width: min(var(--ink-palette-width, 560px), 100%);
+  max-height: min(var(--ink-palette-max-height, 460px), 100%);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-palette-bg, var(--ink-bg-elevated, #ffffff));
+  border: 0;
+  border-radius: var(--ink-palette-radius, 6px);
+  box-shadow: var(--ink-palette-shadow, var(--ink-overlay-shadow, 0 20px 56px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08)));
+  overflow: hidden;
+  animation: ink-pop 0.12s ease-out;
+}
+@keyframes ink-pop {
+  from {
+    transform: translateY(-6px) scale(0.985);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.palette-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 0;
+  transition: background-color 0.15s ease;
+}
+.palette-search:focus-within {
+  background: var(--ink-bg-subtle, rgba(15, 23, 42, 0.045));
+}
+.palette-search-icon {
+  color: var(--ink-text-muted, #8b949e);
+  font-size: 14px;
+}
+.palette-input {
+  flex: 1 1 auto;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink-text, #1f2328);
+  font: inherit;
+  font-size: 15px;
+}
+/* 焦点由 .palette-search:focus-within 的底色与主色底线表达 */
+.palette-input:focus-visible {
+  outline: none;
+}
+.palette-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px;
+  scrollbar-width: thin;
+}
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.palette-item:hover {
+  background: var(--ink-palette-item-hover-bg, var(--ink-bg-subtle, rgba(15, 23, 42, 0.045)));
+}
+.palette-item.active {
+  background: var(--ink-palette-item-active-bg, var(--ink-primary-soft, rgba(37, 99, 235, 0.09)));
+  color: var(--ink-palette-item-active-color, var(--ink-primary, #2563eb));
+}
+.palette-item-icon {
+  display: inline-flex;
+  width: 18px;
+  justify-content: center;
+  color: var(--ink-text-muted, #8b949e);
+}
+.palette-item.active .palette-item-icon {
+  color: var(--ink-primary, #2563eb);
+}
+.palette-item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-item-key {
+  font-family: var(--ink-font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--ink-palette-key-color, var(--ink-text-muted, #8b949e));
+  background: var(--ink-palette-key-bg, var(--ink-bg-subtle, rgba(15, 23, 42, 0.045)));
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.palette-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-text-muted, #8b949e);
+  font-size: 13px;
+}
+.palette-foot {
+  display: flex;
+  gap: 14px;
+  padding: 8px 14px;
+  border-top: 0;
+  background: var(--ink-bg-subtle, rgba(15, 23, 42, 0.045));
+  color: var(--ink-palette-foot-color, var(--ink-text-muted, #8b949e));
+  font-size: 11px;
+}
+.palette-foot kbd {
+  font-family: var(--ink-font-mono, monospace);
+  margin-right: 3px;
+  background: var(--ink-bg-subtle, rgba(15, 23, 42, 0.045));
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  display: inline-block;
+}

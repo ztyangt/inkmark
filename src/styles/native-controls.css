@@ -1,0 +1,36 @@
+/**
+ * 原生控件与浏览器生成 UI 的现代化主题
+ *
+ * 保留原生 <input> / <textarea> / <button> / <details> 的语义、键盘与 IME 能力，
+ * 只通过继承的 CSS 自定义属性跨 Shadow DOM 统一样式：
+ * - color-scheme：让表单控件、原生滚动条、选区、搜索清除按钮等随主题切换明暗
+ * - accent-color：未自绘的原生控件自动使用主题主色
+ * - font / color：表单控件不会从 UA 样式继承字体，需显式声明
+ * - ::selection / ::placeholder / :focus-visible：统一的选区、占位符与键盘焦点反馈
+ */
+:host,
+.ink-root {
+  color-scheme: var(--ink-color-scheme, light);
+  accent-color: var(--ink-primary, #2563eb);
+}
+
+:is(input, textarea, select, button) {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--ink-selection, rgba(37, 99, 235, 0.16));
+  color: inherit;
+}
+
+:is(input, textarea)::placeholder {
+  color: var(--ink-text-muted, #8b949e);
+  opacity: 0.9;
+}
+
+/* 键盘焦点保留高对比轮廓；鼠标点击时已有各组件自己的 :focus 视觉反馈 */
+:is(input, textarea, select, button):focus-visible {
+  outline: 2px solid var(--ink-primary, #2563eb);
+  outline-offset: 1px;
+}

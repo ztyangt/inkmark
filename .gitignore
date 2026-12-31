@@ -1,0 +1,19 @@
+node_modules/
+dist/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/.temp/
+.DS_Store
+*.log
+*.tgz
+.vite/
+*.tsbuildinfo
+
+# 本地测试走查产物
+tests/shots/
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+
+coverage/

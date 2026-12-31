@@ -1,0 +1,123 @@
+{
+  "name": "inkmark",
+  "version": "0.1.0",
+  "description": "InkMark — 基于标准 Markdown 扩展的可嵌入编辑器（TypeScript + CodeMirror 6 + Web Components），支持实时预览 / 源码 / 阅读模式、AI 助手、主题系统与插件扩展。",
+  "type": "module",
+  "license": "MIT",
+  "author": "ztyangt",
+  "homepage": "https://github.com/ztyangt/inkmark#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ztyangt/inkmark.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ztyangt/inkmark/issues"
+  },
+  "keywords": [
+    "markdown",
+    "editor",
+    "wysiwyg",
+    "web-components",
+    "custom-elements",
+    "codemirror",
+    "typescript",
+    "mermaid",
+    "katex",
+    "ai",
+    "ink-mark"
+  ],
+  "main": "./dist/ink-mark.js",
+  "module": "./dist/ink-mark.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ink-mark.js"
+    },
+    "./renderer": {
+      "types": "./dist/renderer/markdown.d.ts",
+      "import": "./dist/renderer.js"
+    },
+    "./reader": {
+      "types": "./dist/reader/index.d.ts",
+      "import": "./dist/reader.js"
+    },
+    "./themes.css": "./dist/themes.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/ink-mark.js",
+    "./dist/reader.js",
+    "./dist/themes.css"
+  ],
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "dev:docs": "vitepress dev docs",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/fix-dts-imports.mjs",
+    "build:docs": "vitepress build docs",
+    "preview:docs": "vitepress preview docs",
+    "build:all": "npm run build && npm run build:docs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src tests",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:e2e": "node tests/walk-toolbar-layout.mjs && node tests/walk-toolbar-linkage.mjs && node tests/walk-toolbar-realclick.mjs && node tests/walk-parity.mjs && node tests/walk-ux.mjs && node tests/walk-ai.mjs && node tests/walk-ai-features.mjs && node tests/walk-chrome.mjs && node tests/walk-styles.mjs && node tests/walk-theme-layout.mjs && node tests/walk-outline-sync.mjs && node tests/walk-a11y.mjs && node tests/walk-cursor-align.mjs && node tests/walk-block-align.mjs && node tests/walk-callout-cursor.mjs && node tests/walk-block-spacing.mjs && node tests/walk-block-move.mjs && node tests/walk-block-handle-align.mjs && node tests/walk-theme-colors.mjs && node tests/walk-math-popover.mjs && node tests/walk-file-enter.mjs && node tests/walk-file-popover.mjs && node tests/walk-code-block.mjs && node tests/walk-code-cursor.mjs && node tests/walk-title-block.mjs && node tests/walk-abstract-block.mjs && node tests/walk-footnote-jump.mjs && node tests/walk-slash-empty.mjs && node tests/walk-table-actions.mjs && node tests/walk-block-scroll.mjs && node tests/walk-large-doc.mjs && node tests/walk-reader.mjs && node tests/walk-reading-image.mjs && node tests/walk-custom-block.mjs && node tests/walk-reader-custom-block.mjs && node tests/walk-image-block.mjs && node tests/walk-emoji-picker.mjs",
+    "test:all": "npm run typecheck && npm run lint && npm run test:coverage && npm run check:docs && npm run build",
+    "pack:check": "npm pack --dry-run",
+    "publish:npm": "npm publish --access public",
+    "test:coverage": "vitest run --coverage",
+    "test:perf": "node tests/perf-benchmark.mjs",
+    "check:docs": "node scripts/check-docs-exports.mjs",
+    "check:package": "publint && attw --pack . --ignore-rules cjs-resolves-to-esm no-resolution --exclude-entrypoints ./themes.css",
+    "prepublishOnly": "npm run test:all && npm run check:package"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.4",
+    "@lezer/highlight": "^1.2.5",
+    "@lezer/markdown": "^1.8.3",
+    "dompurify": "^3.5.2",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.2.0",
+    "markdown-it-footnote": "^4.1.0",
+    "mermaid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "code-inspector-plugin": "^2.0.9",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.99.0",
+    "playwright-core": "^1.66.1",
+    "publint": "^0.3.25",
+    "terser": "^5.51.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2"
+  }
+}

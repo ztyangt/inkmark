@@ -1,0 +1,87 @@
+:host {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  color: var(--ink-text, #1f2328);
+  font-family: var(--ink-font-sans, system-ui, -apple-system, 'Segoe UI', sans-serif);
+  font-size: 13px;
+}
+.outline {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--ink-outline-bg, #fafbfc);
+  overflow: hidden;
+}
+.outline-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-outline-title-color, var(--ink-text-muted, #8b949e));
+  flex: 0 0 auto;
+}
+.outline-count {
+  margin-left: auto;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.outline-list {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: var(--ink-outline-list-padding, 0 6px 12px);
+  scrollbar-width: thin;
+}
+.outline-item {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-outline-item-color, var(--ink-text-secondary, #57606a));
+  font: inherit;
+  text-align: left;
+  padding: var(--ink-outline-item-padding, 5px 8px);
+  border-radius: var(--ink-outline-item-radius, var(--ink-radius-sm, 6px));
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.12s ease, color 0.12s ease;
+  /* 海量标题时跳过视口外条目的布局/绘制，避免一次渲染几千项时卡顿 */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 29px;
+}
+.outline-item:hover {
+  background: var(--ink-outline-item-hover-bg, var(--ink-bg-subtle, rgba(15, 23, 42, 0.045)));
+  color: var(--ink-outline-item-hover-color, var(--ink-text, #1f2328));
+}
+.outline-item.active {
+  background: var(--ink-outline-item-active-bg, var(--ink-primary-soft, rgba(37, 99, 235, 0.09)));
+  color: var(--ink-outline-item-active-color, var(--ink-primary, #2563eb));
+  font-weight: var(--ink-outline-item-active-weight, 600);
+}
+.outline-item.level-1 {
+  font-weight: var(--ink-outline-level1-weight, 600);
+  color: var(--ink-outline-level1-color, var(--ink-text, #1f2328));
+}
+.outline-list.is-virtual .outline-item {
+  box-sizing: border-box;
+  height: 29px;
+  line-height: 19px;
+  flex: 0 0 auto;
+  content-visibility: visible;
+  contain-intrinsic-size: auto;
+}
+.outline-spacer {
+  width: 100%;
+  pointer-events: none;
+}
+.outline-empty {
+  padding: 16px 14px;
+  color: var(--ink-outline-empty-color, var(--ink-text-muted, #8b949e));
+  font-size: 12px;
+}
