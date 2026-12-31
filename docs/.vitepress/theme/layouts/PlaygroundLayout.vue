@@ -5,7 +5,8 @@
  * - 仅在客户端 onMounted 动态导入库，SSR 阶段只输出骨架结构
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef } from 'vue';
-import type { InkMarkElement, InkMarkAiPrompt } from 'inkmark';
+import type { InkMarkElement, InkMarkAiPrompt, InkMarkEmojiGroup } from 'inkmark';
+import { withBase } from 'vitepress';
 import demoMarkdown from '../data/feature-demo.md?raw';
 import meetingMarkdown from '../data/meeting-demo.md?raw';
 import longDocBlock from '../data/long-doc-block.md?raw';
@@ -284,10 +285,19 @@ const railLengthOptions = [
   { id: 'level', name: '按层级' },
 ] as const;
 
+function withBaseGroup(group: InkMarkEmojiGroup): InkMarkEmojiGroup {
+  const fix = (url: string) => (url.startsWith('/') ? withBase(url) : url);
+  return {
+    ...group,
+    ...(group.icon ? { icon: fix(group.icon) } : {}),
+    items: group.items.map((item) => ({ ...item, url: fix(item.url) })),
+  };
+}
+
 const emojiGroupOptions = [
-  { id: 'douyin', name: '抖音表情', group: DOUYIN_EMOJI_GROUP },
-  { id: 'douyin-large', name: '抖音大表情', group: DOUYIN_LARGE_EMOJI_GROUP },
-  { id: 'bilibili-tv', name: 'B站小电视', group: BILIBILI_TV_EMOJI_GROUP },
+  { id: 'douyin', name: '抖音表情', group: withBaseGroup(DOUYIN_EMOJI_GROUP) },
+  { id: 'douyin-large', name: '抖音大表情', group: withBaseGroup(DOUYIN_LARGE_EMOJI_GROUP) },
+  { id: 'bilibili-tv', name: 'B站小电视', group: withBaseGroup(BILIBILI_TV_EMOJI_GROUP) },
 ] as const;
 
 const callbackOptions = [

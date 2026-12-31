@@ -36,6 +36,8 @@ jobs:
         run: npm run check:package
       - name: Build docs
         run: npm run build:docs
+        env:
+          DOCS_BASE: /inkmark/
 
   e2e:
     runs-on: ubuntu-latest

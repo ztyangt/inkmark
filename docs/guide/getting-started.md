@@ -133,7 +133,7 @@ editor.setMode('reading'); // 阅读渲染
 
 ## 下一步
 
-- 打开 <a href="/playground/" target="_blank" rel="noopener noreferrer">在线体验 Playground</a> 直接在浏览器里试用全部功能
+- 打开 <a href="../playground/" target="_blank" rel="noopener noreferrer">在线体验 Playground</a> 直接在浏览器里试用全部功能
 - 查看 [功能总览](/guide/features) 了解全部能力
 - 查看 [配置选项](/guide/configuration) 定制工具栏、主题、AI 等
 - 查看 [主题系统](/guide/themes) 自定义自己的主题

@@ -2,19 +2,23 @@ import { defineConfig } from 'vitepress';
 import { fileURLToPath, URL } from 'node:url';
 import { codeInspectorPlugin } from 'code-inspector-plugin';
 
+// GitHub Pages 项目站点部署在 /<repo>/ 下时通过环境变量覆盖（本地默认 '/'）
+const rawBase = process.env.DOCS_BASE || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'InkMark',
   description: 'inkmark — 基于标准 Markdown 扩展的可嵌入编辑器（TypeScript + CodeMirror 6 + Web Components）',
-  base: '/',
+  base,
   cleanUrls: true,
   lastUpdated: true,
   head: [
     ['meta', { name: 'theme-color', content: '#0b0d14' }],
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-    ['link', { rel: 'alternate icon', type: 'image/x-icon', href: '/favicon.ico' }],
-    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['link', { rel: 'alternate icon', type: 'image/x-icon', href: `${base}favicon.ico` }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}apple-touch-icon.png` }],
   ],
   // 首页 Hero 预览与 Playground 页面直接挂载源码中的 InkMark（仅客户端动态导入，SSR 安全）
   vite: {
