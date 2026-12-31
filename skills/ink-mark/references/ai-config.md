@@ -67,7 +67,7 @@ el.toggleAi(true); // 展开 AI 对话弹窗（工具栏 view.ai 按钮；弹窗
 ### 自定义协议 Provider（Anthropic / Gemini 等）
 
 ```ts
-import { registerAiProvider, type InkMarkAiProvider } from 'inkmark';
+import { registerAiProvider, type InkMarkAiProvider } from 'inkmark-editor';
 
 const off = registerAiProvider('my-protocol', {
   async chat(request) {

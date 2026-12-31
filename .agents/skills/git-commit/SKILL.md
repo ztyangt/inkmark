@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: InkMark（inkmark）仓库 Git 提交规范。Use when writing a git commit message or preparing a commit in this repo — `git commit`, 起草提交信息、填写 commit message、staging 后组织提交. Triggers on commit, 提交, 提交信息, commit message, 提交规范.
+description: InkMark（inkmark-editor）仓库 Git 提交规范。Use when writing a git commit message or preparing a commit in this repo — `git commit`, 起草提交信息、填写 commit message、staging 后组织提交. Triggers on commit, 提交, 提交信息, commit message, 提交规范.
 ---
 
 # Git 提交规范（InkMark）

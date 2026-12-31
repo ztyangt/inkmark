@@ -601,7 +601,7 @@ onUnmounted(() => {
                 <h4>可扩展内容块与渲染内核</h4>
               </div>
               <p>插件可注册自定义内容块（实时预览 + 阅读模式 + 清洗放行 + 块操作）、命令、斜杠命令、工具栏、页脚项与实例级 markdown-it 插件；另有独立 Reader 入口按需加载。</p>
-              <div class="im-spec-tags"><span>registerCustomBlock</span><span>registerPlugin</span><span>inkmark/reader</span></div>
+              <div class="im-spec-tags"><span>registerCustomBlock</span><span>registerPlugin</span><span>inkmark-editor/reader</span></div>
             </div>
           </div>
           <div class="im-meta-row im-reveal">

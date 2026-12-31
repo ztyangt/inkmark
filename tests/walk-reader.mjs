@@ -2,7 +2,7 @@ import { createSession, makeReporter } from './qa-lib.mjs';
 
 /**
  * 纯展示阅读器 reader 入口 e2e：
- * - 动态按需加载 `inkmark/reader`，传入 Markdown 内容纯展示（不加载编辑器 UI）
+ * - 动态按需加载 `inkmark-editor/reader`，传入 Markdown 内容纯展示（不加载编辑器 UI）
  * - 可选实时联动大纲：滚动激活、点击跳转、内部滚动容器与事件
  * - 大纲样式灵活可定制：CSS 变量、::part()、customCss/addStyle、outline.render、slot="outline"、自定义主题
  * - 大文档分块渐进渲染复用阅读模式流程

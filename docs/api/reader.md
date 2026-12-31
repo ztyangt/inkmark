@@ -1,8 +1,8 @@
 ---
-description: 'inkmark/reader 纯展示阅读器入口的导出清单、InkMarkReaderElement API、事件与 CSS Part。'
+description: 'inkmark-editor/reader 纯展示阅读器入口的导出清单、InkMarkReaderElement API、事件与 CSS Part。'
 ---
 
-# 纯展示阅读器（`inkmark/reader`）
+# 纯展示阅读器（`inkmark-editor/reader`）
 
 独立按需加载的纯展示渲染入口，不包含 CodeMirror 或编辑器控制器。完整使用说明与大纲定制示例见 [纯展示阅读器 Reader](/guide/reader)。
 
@@ -10,7 +10,7 @@ description: 'inkmark/reader 纯展示阅读器入口的导出清单、InkMarkRe
 
 ```ts
 // 动态按需加载（推荐：独立 chunk，不进入主编辑器包）
-const { createReader } = await import('inkmark/reader');
+const { createReader } = await import('inkmark-editor/reader');
 ```
 
 ```ts
@@ -20,7 +20,7 @@ import {
   registerReaderElement,
   InkMarkReaderElement,
   INK_MARK_READER_TAG,
-} from 'inkmark/reader';
+} from 'inkmark-editor/reader';
 
 import type {
   InkMarkReaderOptions,
@@ -30,7 +30,7 @@ import type {
   InkMarkCustomBlockDefinition,
   InkMarkCustomBlockMatchContext,
   InkMarkCustomBlockRenderContext,
-} from 'inkmark/reader';
+} from 'inkmark-editor/reader';
 ```
 
 ## 导出
@@ -45,7 +45,7 @@ import type {
 | `InkMarkReaderOutlineOptions` | 类型 | 实时联动大纲配置 |
 | `InkMarkReaderOutlineRenderContext` | 类型 | `outline.render` 回调上下文 |
 | `InkMarkReaderScrollOptions` | 类型 | `scrollToHeading` 滚动选项 |
-| `InkMarkCustomBlockDefinition` / `InkMarkCustomBlockMatchContext` / `InkMarkCustomBlockRenderContext` | 类型 | 自定义内容块定义与上下文（从主入口 `inkmark` 透传，便于 reader 类型标注） |
+| `InkMarkCustomBlockDefinition` / `InkMarkCustomBlockMatchContext` / `InkMarkCustomBlockRenderContext` | 类型 | 自定义内容块定义与上下文（从主入口 `inkmark-editor` 透传，便于 reader 类型标注） |
 
 ## `InkMarkReaderElement`
 

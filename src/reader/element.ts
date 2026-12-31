@@ -4,7 +4,7 @@
  * - 复用阅读模式渲染器（代码高亮 / 数学公式 / Mermaid / 标注 / 表格 / 文件卡片 / 脚注等）；
  * - 可选实时联动大纲：默认内置大纲完全由 CSS 变量与 ::part() 驱动，也可通过 outline.render 或
  *   light DOM `slot="outline"` 完全自定义结构与样式；
- * - 作为 `inkmark/reader` 独立入口按需加载，与主编辑器入口分离以利于 tree shaking / 分包。
+ * - 作为 `inkmark-editor/reader` 独立入口按需加载，与主编辑器入口分离以利于 tree shaking / 分包。
  */
 import { applyShadowStyles, createStyleSheet, getSharedStyleSheet } from '../utils/styles';
 import { HTMLElementBase } from '../utils/ssr';

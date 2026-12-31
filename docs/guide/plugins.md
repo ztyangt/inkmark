@@ -277,7 +277,7 @@ dispose();
 | `update(nextSource)` | 用新源码替换整块（保持 CodeMirror 撤销历史；只读模式忽略），实时预览与编辑器阅读模式同步更新；**纯展示阅读器中忽略** |
 | `refresh()` | 请求重新渲染自定义块（实时预览重建 Widget + 编辑器阅读模式 / 纯展示阅读器重新渲染） |
 
-> 自定义块注册在**编辑器实例**上；纯展示阅读器 `inkmark/reader` 没有插件 `install(ctx)` 流程，但可在 `createReader(container, { customBlocks: [def] })` / `configure({ customBlocks })` 中传入同一份 `InkMarkCustomBlockDefinition` 定义来识别并渲染自定义块语法（详见 [纯展示阅读器 · 自定义内容块](/guide/reader#自定义内容块)）。自定义块内容不会进入大纲 / `[TOC]`。
+> 自定义块注册在**编辑器实例**上；纯展示阅读器 `inkmark-editor/reader` 没有插件 `install(ctx)` 流程，但可在 `createReader(container, { customBlocks: [def] })` / `configure({ customBlocks })` 中传入同一份 `InkMarkCustomBlockDefinition` 定义来识别并渲染自定义块语法（详见 [纯展示阅读器 · 自定义内容块](/guide/reader#自定义内容块)）。自定义块内容不会进入大纲 / `[TOC]`。
 
 ## 扩展 markdown-it
 

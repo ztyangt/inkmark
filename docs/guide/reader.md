@@ -1,12 +1,12 @@
 ---
-description: '使用 inkmark/reader 纯展示阅读器渲染 Markdown（含自定义内容块），并自定义实时联动大纲的样式与渲染方式。'
+description: '使用 inkmark-editor/reader 纯展示阅读器渲染 Markdown（含自定义内容块），并自定义实时联动大纲的样式与渲染方式。'
 ---
 
 # 纯展示阅读器（Reader）
 
 InkMark 除了可编辑的 `<ink-mark>` 编辑器外，还提供一个独立的**纯展示渲染 API**：传入编辑好的 Markdown 内容，在文章页、详情页、预览弹窗或后台展示界面中纯渲染展示。
 
-- **独立按需加载入口**：`inkmark/reader` 不引入 CodeMirror、编辑器控制器、工具栏等，主入口与 reader 入口分离，支持 `import()` 动态按需加载与 tree shaking。
+- **独立按需加载入口**：`inkmark-editor/reader` 不引入 CodeMirror、编辑器控制器、工具栏等，主入口与 reader 入口分离，支持 `import()` 动态按需加载与 tree shaking。
 - **复用阅读模式渲染能力**：代码高亮、KaTeX 公式、Mermaid 图表、标注（Callout）、表格、任务列表、脚注、文件卡片、双链/嵌入全部可用；也可通过 `customBlocks` 识别并渲染插件自定义内容块语法。
 - **可选实时联动大纲**：滚动内容时自动高亮当前章节、点击大纲跳转对应标题；大纲样式不写死，支持 CSS 变量、`::part()`、`customCss`/`addStyle`、自定义 `render` 与 light DOM `slot="outline"` 完全接管。
 - **大文档友好**：复用阅读模式分块渐进渲染（超过 12 万字符自动分块按帧渲染）。
@@ -16,7 +16,7 @@ InkMark 除了可编辑的 `<ink-mark>` 编辑器外，还提供一个独立的*
 ### 方式一：动态导入 + `createReader`（推荐用于按需加载）
 
 ```js
-const { createReader } = await import('inkmark/reader');
+const { createReader } = await import('inkmark-editor/reader');
 
 const reader = createReader('#article', {
   content: markdownText, // 编辑好的 Markdown 内容
@@ -34,7 +34,7 @@ await reader.whenRendered();
 ```html
 <ink-mark-reader id="article" outline="left"></ink-mark-reader>
 <script type="module">
-  const { registerReaderElement } = await import('inkmark/reader');
+  const { registerReaderElement } = await import('inkmark-editor/reader');
   registerReaderElement(); // 导入入口时也会自动注册；显式调用便于明确意图
   const el = document.querySelector('#article');
   el.configure({
@@ -158,7 +158,7 @@ export const cardBlock = {
 ```js
 import { cardBlock } from './blocks/card-block.js';
 
-const { createReader } = await import('inkmark/reader');
+const { createReader } = await import('inkmark-editor/reader');
 const reader = createReader('#article', {
   content: markdownText, // 含 :::card 标题 ... ::: 的 Markdown
   customBlocks: [cardBlock],
@@ -312,7 +312,7 @@ reader.configure({
   </nav>
 </ink-mark-reader>
 <script type="module">
-  const { createReader } = await import('inkmark/reader');
+  const { createReader } = await import('inkmark-editor/reader');
   const reader = document.querySelector('#article');
   reader.configure({
     content: markdownText,
@@ -367,12 +367,12 @@ reader.configure({ theme: 'my-reader-theme' });
 
 ## 按需加载与 Tree Shaking
 
-- 纯展示场景不要从主入口 `inkmark` 引入（它包含 CodeMirror 与编辑器控制器），而是按需加载 `inkmark/reader`：
+- 纯展示场景不要从主入口 `inkmark-editor` 引入（它包含 CodeMirror 与编辑器控制器），而是按需加载 `inkmark-editor/reader`：
 
 ```js
-const { createReader } = await import('inkmark/reader');
+const { createReader } = await import('inkmark-editor/reader');
 ```
 
 - 构建产物中 `dist/reader.js` 与主编辑器入口分离，且不包含 CodeMirror 相关代码；主入口也不会被自动加载。
-- 若使用打包器代码分割，`import('inkmark/reader')` 会生成独立 chunk，只在打开展示页/预览时加载。
-- 仅需要 Markdown → HTML 字符串（不挂载 DOM / 无主题样式 / 无大纲）时，可继续使用更轻的 `inkmark/renderer` 入口。
+- 若使用打包器代码分割，`import('inkmark-editor/reader')` 会生成独立 chunk，只在打开展示页/预览时加载。
+- 仅需要 Markdown → HTML 字符串（不挂载 DOM / 无主题样式 / 无大纲）时，可继续使用更轻的 `inkmark-editor/renderer` 入口。

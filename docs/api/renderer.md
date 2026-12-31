@@ -19,7 +19,7 @@ description: 'InkMark 导出的渲染器、解析工具、公式/图表/代码/�
 | 默认值 | `DEFAULT_OPTIONS`、`DEFAULT_AI_CONFIG`、`DEFAULT_TOOLBAR`、`BUILTIN_THEMES` | 下方「默认值」 |
 | 视频元素 | `InkVideoPlayerElement`、`INK_VIDEO_PLAYER_TAG`、`defineVideoPlayer` | [API 总览 · 元素列表](/api/index#自定义元素列表) |
 
-> 只有渲染需求时可从 `inkmark/renderer` 子路径导入（不含自定义元素注册）；纯展示阅读器见 [Reader API](/api/reader)。
+> 只有渲染需求时可从 `inkmark-editor/renderer` 子路径导入（不含自定义元素注册）；纯展示阅读器见 [Reader API](/api/reader)。
 
 ## `renderMarkdown(source, options?)`
 
@@ -51,7 +51,7 @@ await postProcessReading(container, 'default'); // 渲染其中的 Mermaid 图�
 创建一个与全局 `renderMarkdown` 隔离的 Markdown 渲染器实例，可传入 markdown-it 插件函数数组（仅作用于该实例，销毁实例即释放，不会污染其他编辑器/调用方）。编辑器的 `ctx.addMarkdownPlugin()` 即按此机制实现按实例生效与卸载。可选的第二个参数用于传入 `InkMarkCustomBlockDefinition[]`（主要供编辑器自定义块按实例渲染与清洗放行使用；独立调用不会注入编辑器 API，涉及 `editor` / `update` 的逻辑请通过编辑器插件 `ctx.registerCustomBlock()` 使用）。
 
 ```ts
-import { createMarkdownRenderer } from 'inkmark/renderer';
+import { createMarkdownRenderer } from 'inkmark-editor/renderer';
 
 const renderer = createMarkdownRenderer([(md) => {
   /* 只对这个渲染器生效的 markdown-it 插件 */
@@ -62,10 +62,10 @@ const { html } = renderer.render('# Hello');
 只使用渲染能力而不想引入/注册自定义元素时，可从子路径导入：
 
 ```ts
-import { renderMarkdown, createMarkdownRenderer, postProcessReading } from 'inkmark/renderer';
+import { renderMarkdown, createMarkdownRenderer, postProcessReading } from 'inkmark-editor/renderer';
 ```
 
-> `renderMarkdown` 依赖浏览器 DOM（DOMPurify 清洗），在纯 Node/SSR 服务端调用会抛出明确错误；包主入口 `inkmark` 已在无 `HTMLElement` / `customElements` 的 SSR 环境做了安全导入保护（但挂载元素仍需浏览器）。
+> `renderMarkdown` 依赖浏览器 DOM（DOMPurify 清洗），在纯 Node/SSR 服务端调用会抛出明确错误；包主入口 `inkmark-editor` 已在无 `HTMLElement` / `customElements` 的 SSR 环境做了安全导入保护（但挂载元素仍需浏览器）。
 
 ## `postProcessReading(container, mermaidTheme?, locale?)`
 
@@ -80,7 +80,7 @@ import { renderMarkdown, createMarkdownRenderer, postProcessReading } from 'inkm
 公式富编辑弹窗与常量（也可直接点击公式卡片右上角的铅笔按钮打开）：
 
 ```ts
-import { openMathPopover, closeMathPopover, MATH_SYMBOLS, MATH_SYMBOL_GROUPS, MATH_SPACE_COMMANDS } from 'inkmark';
+import { openMathPopover, closeMathPopover, MATH_SYMBOLS, MATH_SYMBOL_GROUPS, MATH_SPACE_COMMANDS } from 'inkmark-editor';
 
 openMathPopover(view, {
   tex: '\\frac{a}{b}',
@@ -131,7 +131,7 @@ import {
   splitTableRow,
   isTableDelimiter,
   parseAligns,
-} from 'inkmark';
+} from 'inkmark-editor';
 
 parseMarkdownTable('| a | b |\n| --- | :---: |\n| 1 | 2 |');
 // { rows: [['a','b'],['1','2']], aligns: ['none','center'] }
@@ -143,7 +143,7 @@ createEmptyTable(3, 2);       // 新建 3 行 2 列空表
 ## Markdown 文本工具
 
 ```ts
-import { extractHeadings, extractFrontmatter, slugify, stripInlineMarkdown } from 'inkmark';
+import { extractHeadings, extractFrontmatter, slugify, stripInlineMarkdown } from 'inkmark-editor';
 
 extractHeadings(markdown);     // 跳过代码块与 frontmatter，返回 { level, text, pos, id }
 extractFrontmatter(markdown);  // 返回 { raw, from, to, entries } 或 null
@@ -164,7 +164,7 @@ import {
   isAiRequestError,
   isAbortLike,
   formatAiError,
-} from 'inkmark';
+} from 'inkmark-editor';
 
 // 兼容旧 API：返回完整文本
 const content = await streamChatCompletion(
@@ -225,7 +225,7 @@ import {
   fileMetaText,      // 生成「PDF 文档 · 20 KB」形式的卡片元信息文案
   FILE_KIND_LABELS,
   FILE_ICON_PATHS,
-} from 'inkmark';
+} from 'inkmark-editor';
 ```
 
 ## 标注工具
@@ -243,13 +243,13 @@ import {
   calloutTypeDef,      // 取类型完整定义
   calloutIconSvg,      // 专属 SVG 图标字符串
   calloutMenuLabel,    // 菜单项文案（按语言返回中/英文）
-} from 'inkmark';
+} from 'inkmark-editor';
 ```
 
 ## 图标
 
 ```ts
-import { iconSvg, ICON_NAMES } from 'inkmark';
+import { iconSvg, ICON_NAMES } from 'inkmark-editor';
 iconSvg('bold'); // 返回 16x16 内联 SVG 字符串
 ```
 
@@ -258,7 +258,7 @@ iconSvg('bold'); // 返回 16x16 内联 SVG 字符串
 ## 代码工具
 
 ```ts
-import { codeLangLabel, highlightCodeHtml, codeCopyButtonHtml, flashCopied } from 'inkmark';
+import { codeLangLabel, highlightCodeHtml, codeCopyButtonHtml, flashCopied } from 'inkmark-editor';
 
 codeLangLabel('ts');          // 'TypeScript'
 highlightCodeHtml(code, 'ts'); // highlight.js 语法高亮 HTML
@@ -276,7 +276,7 @@ import {
   DEFAULT_TOOLBAR,
   DEFAULT_FOOTER_ITEMS,
   BUILTIN_THEMES,
-} from 'inkmark';
+} from 'inkmark-editor';
 ```
 
 - `DEFAULT_OPTIONS`：编辑器完整默认配置（见 [类型定义](/api/types#inkmarkoptions--inkmarkpartialoptions)）；
@@ -288,11 +288,11 @@ import {
 ## 视频元素工具
 
 ```ts
-import { InkVideoPlayerElement, INK_VIDEO_PLAYER_TAG, defineVideoPlayer } from 'inkmark';
+import { InkVideoPlayerElement, INK_VIDEO_PLAYER_TAG, defineVideoPlayer } from 'inkmark-editor';
 
 defineVideoPlayer(); // 幂等注册 <ink-video-player>（常量 INK_VIDEO_PLAYER_TAG === 'ink-video-player'）
 ```
 
 ## Reader 入口
 
-仅需纯展示渲染时，从 `inkmark/reader` 导入 `createReader` / `registerReaderElement` / `InkMarkReaderElement` 等，详见 [纯展示阅读器 API](/api/reader)。
+仅需纯展示渲染时，从 `inkmark-editor/reader` 导入 `createReader` / `registerReaderElement` / `InkMarkReaderElement` 等，详见 [纯展示阅读器 API](/api/reader)。

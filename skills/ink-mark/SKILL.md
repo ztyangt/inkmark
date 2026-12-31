@@ -1,16 +1,16 @@
 ---
 name: ink-mark
 description: >-
-  使用 inkmark（InkMark）Web Components Markdown 编辑器时使用本技能：
+  使用 inkmark-editor（InkMark）Web Components Markdown 编辑器时使用本技能：
   定制多主题（顶层 theme class + --ink-* CSS 变量）、编写/修改编辑器配置（configure 选项与 HTML 属性）、
   组合命令/快捷键/斜杠命令、编写插件（registerPlugin、ctx.registerCustomBlock 自定义内容块、registerFooterItem 页脚项）、
   媒体上传（图片 uploadImage / 文件 uploadFile / 视频 uploadVideo，返回 URL 并通过 context.onProgress 上报进度）、
-  接入自定义 AI 接口（OpenAI 兼容 baseURL/apiKey、Provider、MCP 工具）与纯展示阅读器（inkmark/reader）。
-  当用户提到 InkMark、<ink-mark>、inkmark、自定义编辑器主题/样式、编辑器配置、媒体上传、AI 助手接入、
+  接入自定义 AI 接口（OpenAI 兼容 baseURL/apiKey、Provider、MCP 工具）与纯展示阅读器（inkmark-editor/reader）。
+  当用户提到 InkMark、<ink-mark>、inkmark-editor、自定义编辑器主题/样式、编辑器配置、媒体上传、AI 助手接入、
   工具栏/主题/插件定制、Markdown 展示阅读器时触发。
 ---
 
-# InkMark（inkmark）AI 定制技能
+# InkMark（inkmark-editor）AI 定制技能
 
 InkMark 是一个基于 **TypeScript + Vite + CodeMirror 6 + Web Components** 的 Markdown 编辑器。
 你的任务是帮助用户 **只使用真实存在的 API / CSS 变量 / 命令 id** 生成可直接运行的定制代码（主题、配置、插件、AI 接入）。
@@ -25,7 +25,7 @@ InkMark 是一个基于 **TypeScript + Vite + CodeMirror 6 + Web Components** �
    - **媒体上传 / 进度**：用户要给图片、文件或视频增加本地上传（返回 URL）或进度显示 → 读取 `references/configuration.md` 的「媒体上传与进度」示例；三个回调 `uploadImage` / `uploadFile` / `uploadVideo` 签名为 `(file, editor, { onProgress }) => Promise<string> | string`，配置后各自插入对话框与图片/视频/文件卡片编辑弹窗显示本地上传按钮与进度条；未配置时只支持填入远程 URL。
    - **命令 / 快捷键 / 斜杠命令**：用户要新增操作入口或调整工具栏 → 读取 `references/commands.md`、`references/plugins.md`。
    - **插件 / 功能扩展**：用户要注册命令、斜杠命令、工具栏按钮、CSS、markdown-it 插件、自定义内容块（`ctx.registerCustomBlock`）、事件监听 → 读取 `references/plugins.md`。
-   - **纯展示 / 阅读器**：用户要把编辑好的 Markdown 在前台/预览页纯展示、按需加载、需要实时联动大纲、自定义大纲样式或渲染自定义内容块 → 读取 `references/reader.md`（入口 `inkmark/reader`，`createReader` / `<ink-mark-reader>`，自定义块通过 `customBlocks` 选项传入）。
+   - **纯展示 / 阅读器**：用户要把编辑好的 Markdown 在前台/预览页纯展示、按需加载、需要实时联动大纲、自定义大纲样式或渲染自定义内容块 → 读取 `references/reader.md`（入口 `inkmark-editor/reader`，`createReader` / `<ink-mark-reader>`，自定义块通过 `customBlocks` 选项传入）。
 2. **只使用 references 中列出的名字**：
    - CSS 变量必须带 `--ink-` 前缀且来自 `css-variables.md`；不要编造变量。
    - 配置项必须来自 `configuration.md`；命令 id 必须来自 `commands.md`（或用户自己注册的插件命令）。
@@ -41,7 +41,7 @@ InkMark 是一个基于 **TypeScript + Vite + CodeMirror 6 + Web Components** �
 4. **输出规范**：
    - 给出完整可复制的 CSS + JS/TS/HTML 片段；自定义样式时优先给主题变量写法，需要覆盖某块内部结构时给 `editor.addStyle(css, target)` 示例（并说明返回取消函数），少用 `::part()` + `!important`。
    - 若涉及事件，使用 `el.addEventListener('ink:change', ...)` 或 `el.on('change', ...)`；不要假设有未列出的 `ink:*` 事件。
-   - 若用户要框架集成（React/Vue/Svelte/Angular），使用 `<ink-mark>` 自定义元素 + ref/onMounted/useEffect 命令式调用 `configure()`、`setTheme()`、`addEventListener('ink:change')`；不要编造框架专用组件包（如 `inkmark-react` 并不存在）。
+   - 若用户要框架集成（React/Vue/Svelte/Angular），使用 `<ink-mark>` 自定义元素 + ref/onMounted/useEffect 命令式调用 `configure()`、`setTheme()`、`addEventListener('ink:change')`；不要编造框架专用组件包（如 `inkmark-editor-react` 并不存在）。
 5. **安全与边界**：
    - API Key 只放在运行时配置或示例占位符（`sk-...`），提醒用户不要提交到仓库或公开页面。
    - 不声称支持不存在的功能（例如没有内置全库 RAG、没有云同步、没有协作 CRDT）。
@@ -76,7 +76,7 @@ const offEvent = el.on('change', ({ value }) => console.log(value.length));
 ```html
 <ink-mark id="editor" theme="ink-theme-default" style="--ink-height: 600px"></ink-mark>
 <script type="module">
-  import 'inkmark';
+  import 'inkmark-editor';
   const editor = document.querySelector('#editor');
 
   // 自定义主题 class（本页面全局 CSS 中定义同名 class 的 --ink-* 变量）
@@ -110,4 +110,4 @@ const offEvent = el.on('change', ({ value }) => console.log(value.length));
 - `references/commands.md`：内置命令 id、斜杠命令、快捷键、工具栏配置
 - `references/plugins.md`：插件接口、自定义内容块 `registerCustomBlock`（编辑器）/`customBlocks`（阅读器）与完整示例
 - `references/ai-config.md`：AI 配置、OpenAI/Ollama/网关示例、流式与编程式调用
-- `references/reader.md`：纯展示阅读器 `inkmark/reader`（`createReader` / `<ink-mark-reader>`、实时联动大纲、CSS 变量 / `::part()` / `customCss` / `outline.render` / `slot="outline"` 样式定制、事件、自定义内容块 `customBlocks` 与按需加载）
+- `references/reader.md`：纯展示阅读器 `inkmark-editor/reader`（`createReader` / `<ink-mark-reader>`、实时联动大纲、CSS 变量 / `::part()` / `customCss` / `outline.render` / `slot="outline"` 样式定制、事件、自定义内容块 `customBlocks` 与按需加载）

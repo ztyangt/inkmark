@@ -1,17 +1,17 @@
 ---
-description: 'inkmark 的 API 文档导航、入口、导出清单、自定义元素列表与浏览器兼容性说明。'
+description: 'inkmark-editor 的 API 文档导航、入口、导出清单、自定义元素列表与浏览器兼容性说明。'
 ---
 
 # API 总览
 
-`inkmark` 默认导入会注册全部自定义元素，同时按分类命名导出底层类、默认配置与工具函数。按需求选择入口即可：
+`inkmark-editor` 默认导入会注册全部自定义元素，同时按分类命名导出底层类、默认配置与工具函数。按需求选择入口即可：
 
 | 入口 | 内容 | 适用场景 |
 |---|---|---|
-| `inkmark` | 编辑器元素、控制器、全部工具函数与类型 | 完整 Markdown 编辑器 |
-| `inkmark/renderer` | 仅 Markdown 渲染器与渲染工具，不注册自定义元素 | 只需 Markdown → HTML |
-| `inkmark/reader` | 纯展示阅读器，不包含 CodeMirror 与编辑器控制器 | 展示页 / 预览页按需加载 |
-| `inkmark/themes.css` | 唯一内置主题 `ink-theme-default` 的 CSS 变量 | 独立引入主题样式 |
+| `inkmark-editor` | 编辑器元素、控制器、全部工具函数与类型 | 完整 Markdown 编辑器 |
+| `inkmark-editor/renderer` | 仅 Markdown 渲染器与渲染工具，不注册自定义元素 | 只需 Markdown → HTML |
+| `inkmark-editor/reader` | 纯展示阅读器，不包含 CodeMirror 与编辑器控制器 | 展示页 / 预览页按需加载 |
+| `inkmark-editor/themes.css` | 唯一内置主题 `ink-theme-default` 的 CSS 变量 | 独立引入主题样式 |
 
 ## API 文档导航
 
@@ -20,7 +20,7 @@ description: 'inkmark 的 API 文档导航、入口、导出清单、自定义�
 | [InkMarkElement](/api/element) | `<ink-mark>` 的属性、方法、事件、生命周期与 CSS 定制入口 |
 | [InkMarkEditor](/api/editor) | `InkMarkEditor` 控制器构造、完整方法、事件总线与 CommandRegistry |
 | [渲染器与工具函数](/api/renderer) | Markdown 渲染、公式/图表、表格/文本/文件/标注工具、AI 客户端与默认值 |
-| [纯展示阅读器](/api/reader) | `inkmark/reader` 入口、`InkMarkReaderElement`、自定义大纲与事件 |
+| [纯展示阅读器](/api/reader) | `inkmark-editor/reader` 入口、`InkMarkReaderElement`、自定义大纲与事件 |
 | [类型定义](/api/types) | 配置项、事件映射、插件上下文、上传/自定义块/阅读器类型 |
 | [配置选项](/guide/configuration) | 全部 `configure()` 选项与 HTML 属性 |
 | [内置命令](/guide/commands) | 命令 id、默认工具栏、斜杠命令与快捷键 |
@@ -30,14 +30,14 @@ description: 'inkmark 的 API 文档导航、入口、导出清单、自定义�
 
 ```ts
 // 副作用导入：注册 <ink-mark> 及所有内置子组件
-import 'inkmark';
+import 'inkmark-editor';
 
 // 元素与控制器
 import {
   InkMarkElement, INK_MARK_TAG,
   InkMarkEditor,
   CommandRegistry,
-} from 'inkmark';
+} from 'inkmark-editor';
 
 // 默认配置与常量
 import {
@@ -48,7 +48,7 @@ import {
   DEFAULT_TOOLBAR,
   DEFAULT_FOOTER_ITEMS,
   BUILTIN_THEMES,
-} from 'inkmark';
+} from 'inkmark-editor';
 
 // 渲染与解析工具
 import {
@@ -77,16 +77,16 @@ import {
   InkVideoPlayerElement,
   defineVideoPlayer,
   useMarkdownPlugin,
-} from 'inkmark';
+} from 'inkmark-editor';
 
 // 仅有渲染需求时（不注册自定义元素）
-import { renderMarkdown, createMarkdownRenderer } from 'inkmark/renderer';
+import { renderMarkdown, createMarkdownRenderer } from 'inkmark-editor/renderer';
 
 // 纯展示阅读器（独立入口，按需加载）
-const { createReader, registerReaderElement, InkMarkReaderElement } = await import('inkmark/reader');
+const { createReader, registerReaderElement, InkMarkReaderElement } = await import('inkmark-editor/reader');
 
 // 主题变量（可选单独引入）
-import 'inkmark/themes.css';
+import 'inkmark-editor/themes.css';
 ```
 
 ## 导出分类速查
@@ -108,7 +108,7 @@ import 'inkmark/themes.css';
 | 标签 | 类 | 说明 |
 |---|---|---|
 | `<ink-mark>` | `InkMarkElement` | 主编辑器组件（对外入口） |
-| `<ink-mark-reader>` | `InkMarkReaderElement` | 纯展示阅读器（来自 `inkmark/reader`） |
+| `<ink-mark-reader>` | `InkMarkReaderElement` | 纯展示阅读器（来自 `inkmark-editor/reader`） |
 | `<ink-toolbar>` | `InkToolbarElement` | 工具栏（内部子组件，也可独立使用） |
 | `<ink-outline>` | `InkOutlineElement` | 大纲 |
 | `<ink-outline-rail>` | `InkOutlineRailElement` | 章节刻度条 |

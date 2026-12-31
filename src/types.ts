@@ -531,7 +531,7 @@ export interface InkMarkCustomBlockRenderContext {
   locale: InkMarkLocale;
   /** 是否只读 */
   readOnly: boolean;
-  /** 编辑器 API（通过编辑器插件注册时始终提供；纯展示阅读器 inkmark/reader 中为 undefined） */
+  /** 编辑器 API（通过编辑器插件注册时始终提供；纯展示阅读器 inkmark-editor/reader 中为 undefined） */
   editor?: InkMarkEditorApi;
   /**
    * 用新源码替换当前块（实时预览保持撤销历史；只读模式与纯展示阅读器忽略）。

@@ -2,7 +2,7 @@
  * InkMark 纯展示阅读器入口（按需加载）
  *
  * 独立于编辑器主入口，不引入 CodeMirror / 编辑器控制器 / 工具栏等，适合通过
- * `const { createReader } = await import('inkmark/reader')` 在展示页或预览界面按需加载。
+ * `const { createReader } = await import('inkmark-editor/reader')` 在展示页或预览界面按需加载。
  * 传入 Markdown 内容即可纯展示；可选 `outline` 开启实时联动大纲，大纲样式通过 CSS 变量、
  * ::part()、customCss 或自定义 render / slot 完全自定义。
  */

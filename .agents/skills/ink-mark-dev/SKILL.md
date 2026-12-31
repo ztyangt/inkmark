@@ -1,6 +1,6 @@
 ---
 name: ink-mark-dev
-description: InkMark（inkmark）项目级开发规范与架构指南。修改本仓库任何源码、样式、文档站（VitePress）或测试前先加载本技能：涵盖项目结构、技术栈、核心架构（Web Components + CodeMirror 6 + Shadow DOM + 主题变量 + 插件/命令/搜索/AI 子系统）、构建与验证命令（typecheck / oxlint / vitest / Playwright e2e / CI）、编码约定、文档站布局注意事项，以及「修 bug / 改架构 / 改 API 后必须同步更新本技能」的维护规则。
+description: InkMark（inkmark-editor）项目级开发规范与架构指南。修改本仓库任何源码、样式、文档站（VitePress）或测试前先加载本技能：涵盖项目结构、技术栈、核心架构（Web Components + CodeMirror 6 + Shadow DOM + 主题变量 + 插件/命令/搜索/AI 子系统）、构建与验证命令（typecheck / oxlint / vitest / Playwright e2e / CI）、编码约定、文档站布局注意事项，以及「修 bug / 改架构 / 改 API 后必须同步更新本技能」的维护规则。
 ---
 
 # InkMark 项目开发规范（ink-mark-dev）
@@ -19,10 +19,10 @@ description: InkMark（inkmark）项目级开发规范与架构指南。修改�
 
 ## 1. 项目概览
 
-- 包名：`inkmark`，版本 `0.1.0`，MIT，ESM（`"type": "module"`）。
+- 包名：`inkmark-editor`，版本 `0.1.0`，MIT，ESM（`"type": "module"`）。
 - 定位：基于 **TypeScript + Vite 8（底层 Rolldown）+ CodeMirror 6 + 原生 Web Components** 的 Markdown 编辑器。
 - 核心能力：三种视图模式（`live` 实时预览 / `source` 源码 / `reading` 阅读）、实时预览 Widget/Decoration、表格所见即所得、块操作、Callout、双链/嵌入、文件卡片、轻量主题视频播放器、KaTeX MathML、Mermaid 懒加载、highlight.js 代码高亮、中文排版、搜索替换、命令面板、斜杠命令、AI 流式助手、CSS 变量主题、插件系统。
-- 文档站：VitePress（`docs/`），含自定义产品首页 `HomeLayout.vue` 与在线体验 `PlaygroundLayout.vue`，文档站**直接挂载 `src/` 源码**（Vite alias `inkmark` → `src/index.ts`）。
+- 文档站：VitePress（`docs/`），含自定义产品首页 `HomeLayout.vue` 与在线体验 `PlaygroundLayout.vue`，文档站**直接挂载 `src/` 源码**（Vite alias `inkmark-editor` → `src/index.ts`）。
 - Node >= 18（CI 用 Node 22）；TypeScript `strict: true` 且已开启 `noUnusedLocals` / `noUnusedParameters`；lint 用 **oxlint**（因 typescript-eslint 暂不支持 TS 7）；单测 Vitest + jsdom；e2e 为 Playwright 手工/CI 走查脚本。
 
 ## 2. 常用命令
@@ -139,7 +139,7 @@ vitest.config.ts / .oxlintrc.json
 - 属性通过 `OBSERVED_ATTRIBUTES` + `attributeToOptions()` 映射到 `InkMarkPartialOptions`；新增 HTML 属性必须同时更新这两处、`attributeChangedCallback` 的防重逻辑、以及文档（`docs/guide/configuration.md`、`docs/api/element.md`）。
 - `InkMarkEditor`（`core/editor.ts`）实现 `InkMarkEditorApi`，是编排门面：构建 Shadow DOM、CodeMirror 状态与 Compartments、主题、模式、工具栏、命令、插件宿主，并把搜索/替换委托给 `SearchController`、AI 委托给 `AiController`、插件生命周期委托给 `PluginHost`、配置校验委托给 `normalizeOptions`。
 - `editor.options` 是 **只读 getter**（内部私有 `_options`）；`<ink-mark>.options` 返回快照副本。所有配置修改必须走 `configure()` 或专用 setter，禁止外部直接改字段（编译期 `Readonly<InkMarkOptions>` 已约束；内部需要修改时改 `_options`，新增公开路径优先 `configure`）。
-- SSR：所有元素继承 `utils/ssr.ts` 的 `HTMLElementBase`（无 `HTMLElement` 时退化为普通类），`customElements.define` 全部带 `typeof customElements !== 'undefined'` 守卫，保证 `inkmark` 在 Node/SSR 可安全 import（挂载元素仍需浏览器）。
+- SSR：所有元素继承 `utils/ssr.ts` 的 `HTMLElementBase`（无 `HTMLElement` 时退化为普通类），`customElements.define` 全部带 `typeof customElements !== 'undefined'` 守卫，保证 `inkmark-editor` 在 Node/SSR 可安全 import（挂载元素仍需浏览器）。
 
 ### 4.2 Shadow DOM 与样式
 - `buildDom()` 用 `utils/styles.ts` 的构造样式表（CSSStyleSheet + `adoptedStyleSheets`）注入基础 CSS（themes/scrollbar/native-controls/editor），同一份 CSS 跨实例共享解析结果，不支持时回退 `<style>`。
@@ -163,7 +163,7 @@ vitest.config.ts / .oxlintrc.json
 - 实时预览基于 Lezer Markdown 语法树与 Decoration/Widget，光标进入语法范围还原源码；Widget 按领域拆在 `editor/*-widgets.ts` / `table-widget.ts`，`widgets.ts` 仅聚合导出；块级扫描/StateField 在 `live-preview-blocks.ts`，`live-preview.ts` 保留行内/块级装饰构建与 `livePreviewExtension`。
 - 结构化文本操作（表格、块操作、markdown-commands）写成纯函数/控制器，避免在 editor.ts 里堆积实现细节。
 
-### 4.5 纯展示阅读器（`inkmark/reader`，2026-12-28）
+### 4.5 纯展示阅读器（`inkmark-editor/reader`，2026-12-28）
 
 - 独立入口 `src/reader/index.ts`（构建产物 `dist/reader.js`，package exports `./reader`，`sideEffects` 包含 `./dist/reader.js`，类型 `dist/reader/index.d.ts`）；只依赖 markdown 渲染链、`reading.css`、`reader.css`、`themes.css`、`utils/markdown-text` 等，**不得**引入 `src/index.ts` / `editor.ts` / CodeMirror；已验证产物 `dist/reader.js` 及共享 chunk 不含 `@codemirror` / `CodeMirror`。
 - 导出：`createReader(container, options?)`、`registerReaderElement()`（别名 `defineReaderElement`）、`InkMarkReaderElement`、`INK_MARK_READER_TAG='ink-mark-reader'` 与类型 `InkMarkReaderOptions / InkMarkReaderOutlineOptions / InkMarkReaderOutlineRenderContext / InkMarkReaderScrollOptions`。入口导入即自动注册自定义元素；`createReader` 会注册、configure 并 append。
@@ -172,7 +172,7 @@ vitest.config.ts / .oxlintrc.json
 - 样式拆分：阅读模式排版样式从 `editor.css` 抽取为 `src/styles/reading.css`（编辑器 `editor.ts` 将其追加在 baseCss 末尾，reader 同样注入）；`src/styles/reader.css` 只负责 reader 外壳/大纲/内容容器布局。修改阅读模式内容块样式应改 `reading.css`，同步两处。
 - 实时联动大纲：默认 `outline:false`，`outline:true|'left'|'right'|对象` 启用。大纲样式不写死：① `themes.css` 新增 `--ink-reader-*` / `--ink-reader-outline-*` 变量（含 `--ink-reader-outline-level-1..6`、`--indent-base`、`--indent`）；② `part`：`shell/outline/outline-builtin/outline-head/outline-title/outline-count/outline-list/outline-item/outline-item-active/outline-empty/content`（激活项 part 更新为 `outline-item outline-item-active`，注意 `::part()` 只能用于页面 CSS，`customCss`/`addStyle` 用内部类名 `.ink-reader-outline-*`）；③ `outline.className/itemClassName/activeItemClassName`；④ `outline.render(ctx)` 返回 DOM/字符串挂载到 light DOM `slot="outline"` 容器，`ctx` 含 `headings/activeHeading/activeIndex/content/reader/select`，每次激活变化重新调用；⑤ 手动 light DOM `slot="outline"` 完全接管（内置 fallback 隐藏，仍派发 `outline-change`）。滚动联动用 rAF 节流 + 标题元素二分查找 `getBoundingClientRect().top`；支持内部滚动（`--ink-reader-height` 固定高度，`.ink-reader-shell { grid-template-rows: minmax(0,1fr) }` 必需）和页面窗口滚动；`scrollToHeading` 支持索引/id/文本/heading 对象，未渲染完时挂起 `pendingScroll`。`scrollOffset` 默认 24，`activeOffset` 默认 80。
 - 测试：`tests/walk-reader.mjs`（动态 `/@fs` 导入 reader 入口；覆盖纯展示渲染、无 CodeMirror、实时滚动/点击大纲、CSS 变量/`::part()`/`customCss`/`addStyle`/自定义主题/右侧模式、`outline.render`、手动 `slot="outline"`、大文档渐进渲染）；`tests/walk-large-doc.mjs` 覆盖编辑器和阅读模式大文档；新增 reader 改动后运行 `walk-reader`、`walk-large-doc`、`walk-footnote-jump`、`walk-a11y`、`walk-styles` 与 `build`。
-- 文档同步：`docs/guide/reader.md`、`docs/api/reader.md`、`docs/guide/themes.md`（reader 变量表）、README 与用户 skill `skills/ink-mark/references/reader.md`；`scripts/check-docs-exports.mjs` 已支持校验 `inkmark/reader` 导入符号（注意 `src/reader/index.ts` 的 `export { ... } from './element'` 要带 `from`，否则脚本的 re-export 正则会把多个 export 块合并）。
+- 文档同步：`docs/guide/reader.md`、`docs/api/reader.md`、`docs/guide/themes.md`（reader 变量表）、README 与用户 skill `skills/ink-mark/references/reader.md`；`scripts/check-docs-exports.mjs` 已支持校验 `inkmark-editor/reader` 导入符号（注意 `src/reader/index.ts` 的 `export { ... } from './element'` 要带 `from`，否则脚本的 re-export 正则会把多个 export 块合并）。
 
 ### 4.6 命令、斜杠命令与插件
 - 命令 id 为点分命名（如 `fmt.bold`、`para.callout`、`mode.live`）；默认工具栏列表在 `config/defaults.ts` 的 `DEFAULT_TOOLBAR`。
@@ -186,7 +186,7 @@ vitest.config.ts / .oxlintrc.json
 
 ### 4.7 事件与公共 API
 - 事件经 `on()/emit()`，同时向宿主派发 `ink:*` 原生 CustomEvent；事件名与 payload 集中在 `types.ts` 的 `InkMarkEventMap`。
-- 对外导出集中在 `src/index.ts`；渲染器可通过子路径 `inkmark/renderer`（`dist/renderer.js`）单独引入（不注册元素）；新增导出需同步 `docs/api/*` 和类型检查。
+- 对外导出集中在 `src/index.ts`；渲染器可通过子路径 `inkmark-editor/renderer`（`dist/renderer.js`）单独引入（不注册元素）；新增导出需同步 `docs/api/*` 和类型检查。
 - 销毁：核心全局监听统一通过 `this.lifecycleAbort`（AbortController）注册，`destroy()` 一次性 abort；定时器/RAF 与覆盖层（diagram viewer、math popover、context menu）逐步清理；搜索/AI 控制器各自 `destroy()`。
 
 ### 4.8 文章标题块与摘要区（可选，腾讯文档风格）
@@ -281,7 +281,7 @@ vitest.config.ts / .oxlintrc.json
 - 不要手动复制粘贴大段已有逻辑到 `editor.ts`；新子系统按 `search-controller.ts`/`ai-controller.ts`/`plugin-host.ts` 模式通过 host 适配器解耦。
 
 ## 7. 文档站（VitePress）
-- `docs/.vitepress/config.ts`：`cleanUrls`；dev 时启用 `code-inspector-plugin`（点击元素复制 `路径:行:列`）；alias `inkmark` → `src/index.ts`；`vue.template.compilerOptions.isCustomElement` 识别 `ink-*`；导航/侧边栏在此配置；站点 logo 为 `/logo.svg`。
+- `docs/.vitepress/config.ts`：`cleanUrls`；dev 时启用 `code-inspector-plugin`（点击元素复制 `路径:行:列`）；alias `inkmark-editor` → `src/index.ts`；`vue.template.compilerOptions.isCustomElement` 识别 `ink-*`；导航/侧边栏在此配置；站点 logo 为 `/logo.svg`。
 - `docs/.vitepress/theme/index.ts` 与 `Layout.vue`：按 frontmatter `layout` 分发 `home` → `HomeLayout.vue`、`playground` → `PlaygroundLayout.vue`、其余默认主题。
 - 版本号：`HomeLayout.vue` 从 `package.json` 导入 `pkg.version`（路径 `../../../../package.json`）；文档页面统一用全局组件 `<VersionBadge />`（`components/VersionBadge.vue`，已在 `theme/index.ts` 注册），不要再硬编码版本号。`PlaygroundLayout.vue` 已移除顶部 header，不再展示版本胶囊。
 - `HomeLayout.vue` + `styles/home.css`：产品首页（自定义科技风 + 粒子/滚动动效）；包含 Hero 实景编辑器、核心功能、**Markdown 扩展大节（#extensions）**、**使用场景大节（#scenarios）**、指标、外观对比、更多能力与 CTA；局部样式在组件内 scoped。主题文案不要写成内置深浅两套主题（实际仅内置默认清爽浅色主题，深色为自定义主题示例）。
@@ -296,7 +296,7 @@ vitest.config.ts / .oxlintrc.json
   - 移动端断点 720px 隐藏版本胶囊与 `API` 链接。
   - Playground 演示 AI 默认配置：`baseURL: 'https://api.deepseek.com'`、`model: 'deepseek-flash'`、演示用 API Key 写在 `PlaygroundLayout.vue` 的 `DEEPSEEK_API_KEY` 常量（仅本地/内部演示，前端会公开；生产改用后端代理）；设置面板提供 DeepSeek / OpenAI / Ollama 预设。
 - 文档内容目录：`guide/`（使用指南：getting-started / features / configuration / markdown / themes / reader / ai / plugins / shortcuts / commands / performance / skill）、`api/`（API 参考：index / element / editor / renderer / reader / types）、`playground/`、`index.md`；改动选项/命令/API 时保持 docs 与源码一致（`docs/api/renderer.md`、`docs/guide/plugins.md`、`docs/api/types.md`、`docs/api/element.md` 已同步本轮变更）。
-- **API 文档结构（2026-12-29 整理）**：`docs/api/` 共 6 页——`index.md`（入口/导出分类速查/自定义元素表/SSR 兼容）、`element.md`（`<ink-mark>` 属性与方法按内容/选区/命令/面板/上传/事件分组 + 生命周期与 CSS 定制）、`editor.md`（`InkMarkEditor` 构造/属性/方法按内容/模式布局/面板上传/命令插件/AI/事件分组 + CommandRegistry）、`renderer.md`（导出速查表 + 渲染/公式/图表/表格/文本/AI/文件/标注/代码/图标/默认值）、`reader.md`（`inkmark/reader`）、`types.md`（`InkMarkOptions`/`InkMarkUploadContext`/`InkMarkUploadHandler`/`InkMarkEditorApi`/`InkMarkEventMap`/插件与自定义块/Reader 类型）；改公共 API 时同步对应页与 `docs/api/index.md`，并运行 `npm run check:docs`；新导出类型至少出现在 api 文档某一页中（`InkMarkUploadContext`/`InkMarkUploadHandler` 从 `src/index.ts` 导出）。
+- **API 文档结构（2026-12-29 整理）**：`docs/api/` 共 6 页——`index.md`（入口/导出分类速查/自定义元素表/SSR 兼容）、`element.md`（`<ink-mark>` 属性与方法按内容/选区/命令/面板/上传/事件分组 + 生命周期与 CSS 定制）、`editor.md`（`InkMarkEditor` 构造/属性/方法按内容/模式布局/面板上传/命令插件/AI/事件分组 + CommandRegistry）、`renderer.md`（导出速查表 + 渲染/公式/图表/表格/文本/AI/文件/标注/代码/图标/默认值）、`reader.md`（`inkmark-editor/reader`）、`types.md`（`InkMarkOptions`/`InkMarkUploadContext`/`InkMarkUploadHandler`/`InkMarkEditorApi`/`InkMarkEventMap`/插件与自定义块/Reader 类型）；改公共 API 时同步对应页与 `docs/api/index.md`，并运行 `npm run check:docs`；新导出类型至少出现在 api 文档某一页中（`InkMarkUploadContext`/`InkMarkUploadHandler` 从 `src/index.ts` 导出）。
 - 文档规范（2026-12-28 整理）：所有 `guide/*.md` 与 `api/*.md` 页面统一带 YAML frontmatter `description`（值用单引号包裹，避免 `@`/`<` 开头被 YAML 误解析）；一级标题为页面名、二级标题划分模块；文档内不出现第三方产品参考命名（如「腾讯文档风格」），用中性的功能描述替代；`guide/commands.md` 是内置命令 id / 默认工具栏顺序 / 斜杠命令的完整参考（与 `skills/ink-mark/references/commands.md` 同步），新增命令必须同步两处；`docs/api/index.md` 的导入示例与自定义元素表覆盖全部入口（主入口 / renderer / reader）与全部元素（含 `ink-mark-reader`、`ink-outline-rail`、picker 三元素）；`docs/api/element.md` 生命周期以 `savedState` 完整配置快照恢复为准，不要写回「重新插入后 value 不保留」的旧描述。
 - 站点资源在 `docs/public/`（`logo.svg`、`favicon.svg`、`favicon.ico`）。
 
@@ -344,7 +344,7 @@ vitest.config.ts / .oxlintrc.json
 - **只读命令拦截**：依赖命令的 `mutating` 元数据；内置命令由 `registerDefaultCommands` 自动标注，插件命令默认被拦截（需显式 `mutating: false`）。新增内置编辑命令若 id 不在 `para./fmt./tidy.` 或白名单中，需显式传 `mutating: true`。
 - **Markdown 插件隔离**：`ctx.addMarkdownPlugin` 按编辑器实例生效并可卸载；`useMarkdownPlugin()` 是全局默认渲染器的旧 API（无卸载），不要在库内部使用。
 - **双渲染管线**：live（CodeMirror/Lezer Widget）与 reading（markdown-it）仍各自实现特性；`tests/walk-parity.mjs` 覆盖核心特性对等冒烟，修改 Markdown 扩展时两边都要改并补对等检查；统一解析内核仍是长期演进方向。
-- **SSR**：所有元素用 `HTMLElementBase`，`customElements.define` 带守卫；`dist/ink-mark.js` 在 Node 可 import，但 `renderMarkdown()` 需要 DOM（会抛明确错误）；纯工具函数可从主入口或 `inkmark/renderer` 导入。
+- **SSR**：所有元素用 `HTMLElementBase`，`customElements.define` 带守卫；`dist/ink-mark.js` 在 Node 可 import，但 `renderMarkdown()` 需要 DOM（会抛明确错误）；纯工具函数可从主入口或 `inkmark-editor/renderer` 导入。
 - **主题**：不要擅自增加内置主题（如 dark/sepia）；项目明确只有 `ink-theme-default`，其余由用户 CSS 变量实现。
 - **主题级布局（2026-12-27）**：`applyTheme()` 只把主题 class 加到 `<ink-mark>` 宿主与 `.ink-root`；把 `data-ink-theme` 同步到主宿主、`.ink-root` 与全部子组件宿主（`subcomponentHosts()`：toolbar/outline/rail/status/search/palette/ai/slash/pickers/context-menu）。**不要**把主题 class 加到子组件宿主：主 Shadow DOM 的 base 样式表（themes.css `.ink-theme-default { --ink-* }`）会命中子组件宿主并重置其上的变量覆盖（曾导致 `.ink-root` 上的自定义变量无法继承进子组件）。`customCss`/`addStyle` 注入所有 Shadow DOM，用户可用统一选择器 `:host([data-ink-theme="主题名"]) .内部类名` 写主题专属样式/布局（主内容也可 `.主题名 .ink-xxx`），`setTheme()`/`configure({ theme })` 自动切换无需重建。新增子组件时同步加入 `subcomponentHosts()`；新增全局浮层若挂在主 ShadowRoot 而非 `.ink-root` 内，用 `:host([data-ink-theme=...]) ...` 选择器即可。新增 e2e `tests/walk-theme-layout.mjs` 覆盖主题 data 同步、双主题不同布局（工具栏下置+竖排、隐藏页脚）、切换恢复与主题专属 addStyle。
 - **数据/内存**：AI Key 不持久化；Playground 数据只在内存；KaTeX/Mermaid 缓存均为有界 FIFO。
@@ -366,6 +366,7 @@ vitest.config.ts / .oxlintrc.json
   修复：① `createBlockWidgetField.update` 在 `docChanged` 后先按变更映射旧块描述符与 activeRanges，若均与重扫结果完全一致（`sameBlockDescriptor`），直接 `value.deco.map(tr.changes)` 复用旧 DecorationSet 与 Widget 实例，不重建屏幕外块；② 为 `TocWidget`（86.8 + 31.8/项）、`TableWidget`（22.4 + 44.6/行）、`FrontmatterWidget`（76.7 + 32/行）补齐 `estimatedHeight`，并校准 `CodeBlockWidget` / `MathWidget` / `MermaidWidget` 估算公式，使无法复用（如编辑激活代码块）时高度也不塌陷。修改 Widget 高度/内边距后必须同步校准 `estimatedHeight`。`tests/walk-block-scroll.mjs` 覆盖回车滚动稳定与高度不塌陷回归。
 
 ## 10. 变更记录
+- 2026-12-31：npm 发布因包名 `inkmark` 与已有包 `ink-mark` 过于相似被 registry 拒绝（403），最终改名为 `inkmark-editor`——`package.json` / `package-lock.json`、VitePress alias、docs/api/guide、README、用户 skill、`scripts/check-docs-exports.mjs`、src 注释与测试同步替换为 `inkmark-editor`（`inkmark-editor/reader`、`/renderer`、`/themes.css`）；GitHub 仓库 URL 与 Pages base 仍为 `ztyangt/inkmark`、`/inkmark/` 保持不变；版本保持 `0.1.0-alpha.1`。
 - 2026-12-31：新增 GitHub Pages 自动部署——新增 `.github/workflows/deploy-pages.yml`（push main / workflow_dispatch，`DOCS_BASE=/inkmark/` 构建 `docs/.vitepress/dist`，`configure-pages@v5` / `upload-pages-artifact@v3` / `deploy-pages@v4`，权限 contents:read + pages:write + id-token:write）；`docs/.vitepress/config.ts` 的 `base` 支持 `DOCS_BASE` 环境变量（默认 `/`，favicon/apple-touch-icon head 链接同步拼接 base）；`PlaygroundLayout.vue` 对表情包图片 URL 用 `withBaseGroup()` 统一调用 `withBase()`，`docs/guide/getting-started.md` 的 Playground 链接改为相对 `../playground/`，避免项目站点子路径下资源 404；CI 的 docs 构建同步使用 `DOCS_BASE=/inkmark/` 校验。
 - 2026-12-31：发布包体积优化（零运行时影响）——`package.json` 的 `files` 增加 `!dist/**/*.map`（本地 `dist` 仍生成 sourcemap，npm 发布包排除 `*.map`；文件数 136→132，tarball 1.16 MB→0.41 MB，解压 4.14 MB→1.42 MB），`sideEffects` 移除不存在的 `./dist/ink-mark.css`；`publint` / `attw` / 单测 / typecheck / lint / build 验证通过。注：`.d.ts` 合并（66 文件 218KB）评估过 `rollup-plugin-dts`，但 TS7 不提供 compiler API 且需额外 `@typescript/typescript6` 兼容包，收益仅约 30KB tarball，暂不做。
 - 2026-12-31：迁入项目级 Git 提交规范技能 `.agents/skills/git-commit/SKILL.md`（按 InkMark 技术栈改写：TypeScript/Vite/Vitest/VitePress 自查命令、常用 scope、中文 conventional commits、`.agents` 规范与文档同步要求、展示用 DeepSeek Key 说明），并在 `AGENTS.md` 增加提交前阅读提示。
@@ -374,9 +375,9 @@ vitest.config.ts / .oxlintrc.json
 - 2026-12-31：修复首页夜间模式下 AI 输入框边界看不清——`docs/.vitepress/theme/styles/home.css` 的 `.ink-theme-home-dark` 增加 AI 对话框/输入框专用变量：`--ink-ai-dialog-shadow`、`--ink-ai-input-bg: #1a2333`、`--ink-ai-input-focus-bg: #1d283a`、带 `inset 0 0 0 1px rgba(148,163,184,0.26)` 的 `--ink-ai-input-shadow`/`--ink-ai-input-focus-shadow` 与 `--ink-ai-send-shadow`，避免默认浅色阴影在深色画布上不可见。
 - 2026-12-31：首页 Hero 预览接入展示用 DeepSeek AI——新增 `docs/.vitepress/theme/data/demo-ai.ts` 统一导出 `DEMO_AI_BASE_URL/MODEL/MODELS/API_KEY`，`PlaygroundLayout.vue` 改为引用共享常量（模型列表、预设、提示文案不变），`HeroEditorPreview.vue` 的 `configure` 增加 `aiConfig`（baseURL/model/models/apiKey/temperature）与 `aiTools: true`，工具栏 `view.ai` 点击即可直接使用展示 API；Playground 说明标注与首页共用展示配置。
 - 2026-12-31：品牌 Logo 定稿为「纸感浅米圆角徽标 + 墨黑几何 M + 朱红圆点」的简约编辑风（替代蓝渐变方案）——`logo.svg` / `favicon.svg` 采用平涂 `#F6F1E7` 底、`#14120F` M 字标、`#FF5A3C` 圆点点睛；重新生成 `favicon.ico`（16/32/48）与 `apple-touch-icon.png`（180×180），16px 下仍清晰可辨。
-- 2026-12-31：品牌 Logo 与网站图标刷新（适配 `inkmark`）——`docs/public/logo.svg` 重设计为深蓝渐变圆角徽标 + 白色 M 字标 + 青色标记线；`favicon.svg` 同构 64 视口版本；重新生成多尺寸 `favicon.ico`（16/32/48）与 `apple-touch-icon.png`（180×180）；`docs/.vitepress/config.ts` 增加 svg icon/alternate ico/apple-touch-icon link；README 顶部加入 logo。
-- 2026-12-31：最终定名 `inkmark`——包名、VitePress alias、docs/skills/tests/scripts/package-lock 全部统一为 `inkmark`（短包名 `inkmark`、`inkmark/renderer`、`inkmark/reader`、`inkmark/themes.css`），仓库地址同步为 `https://github.com/ztyangt/inkmark`；README 徽章更新为 `npm-inkmark`。
-- 2026-12-31：包名迁移与仓库初始化准备——包名由 `@wiit/ink-mark` 改为 `inkmark`（全仓库 docs/skills/tests/scripts/VitePress alias/package-lock 同步替换，`scripts/check-docs-exports.mjs` 正则同步）；`package.json` 的 author 改为 `ztyangt`、repository/homepage/bugs 指向 `https://github.com/ztyangt/inkmark`；`.gitignore` 移除 `scripts/` 忽略以纳入版本管理（CI/build/prepublishOnly 依赖）；README 补充 npm/GitHub 徽章、目录、入口与导出表、文件卡片编辑说明、停靠宽度/打字机页脚说明、贡献反馈章节并修正 gzip 体积（188 KB）、`highlightActiveLine` 默认值与 `moveAiPrompt` API 名称；本地初始化 git 仓库（未推送到远端）。
+- 2026-12-31：品牌 Logo 与网站图标刷新（适配 `inkmark-editor`）——`docs/public/logo.svg` 重设计为深蓝渐变圆角徽标 + 白色 M 字标 + 青色标记线；`favicon.svg` 同构 64 视口版本；重新生成多尺寸 `favicon.ico`（16/32/48）与 `apple-touch-icon.png`（180×180）；`docs/.vitepress/config.ts` 增加 svg icon/alternate ico/apple-touch-icon link；README 顶部加入 logo。
+- 2026-12-31：最终定名 `inkmark-editor`——包名、VitePress alias、docs/skills/tests/scripts/package-lock 全部统一为 `inkmark-editor`（短包名 `inkmark-editor`、`inkmark-editor/renderer`、`inkmark-editor/reader`、`inkmark-editor/themes.css`），仓库地址同步为 `https://github.com/ztyangt/inkmark`；README 徽章更新为 `npm-inkmark-editor`。
+- 2026-12-31：包名迁移与仓库初始化准备——包名由 `@wiit/ink-mark` 改为 `inkmark-editor`（全仓库 docs/skills/tests/scripts/VitePress alias/package-lock 同步替换，`scripts/check-docs-exports.mjs` 正则同步）；`package.json` 的 author 改为 `ztyangt`、repository/homepage/bugs 指向 `https://github.com/ztyangt/inkmark`；`.gitignore` 移除 `scripts/` 忽略以纳入版本管理（CI/build/prepublishOnly 依赖）；README 补充 npm/GitHub 徽章、目录、入口与导出表、文件卡片编辑说明、停靠宽度/打字机页脚说明、贡献反馈章节并修正 gzip 体积（188 KB）、`highlightActiveLine` 默认值与 `moveAiPrompt` API 名称；本地初始化 git 仓库（未推送到远端）。
 - 2026-12-31：移除页脚打字机徽标——`InkMarkFooterItemKey` 删除 `'typewriter'`（现为 `'stats' | 'focus' | 'position' | 'mode'`），同步移除 `DEFAULT_FOOTER_ITEMS` / `FOOTER_ITEM_KEYS` / `<ink-status-bar>` 的 `.status-typewriter` 按钮与 `StatusStats.typewriter`（`outline-controller` 不再传递）、`onToggleMode` 仅处理 `focus`、Playground 页脚设置「打字机徽标」开关；打字机模式（F9 / `typewriter` / `typewriterRatio`）本身不变，开启后页脚不再展示任何打字机标签；同步 configuration/features/api/types/renderer 与用户 skill；`walk-chrome` 增加开启打字机后无页脚标签与 Playground 无该选项断言，`options.test` 覆盖非法 `typewriter` footerItems 被过滤。
 - 2026-12-31：Playground 设置弹窗与功能对齐同步——工具栏自定义功能列表按 `DEFAULT_TOOLBAR` 顺序重排并补齐缺失的 `para.video`（视频），保证自定义模式包含默认工具栏全部功能（含 `view.ai`）；「AI 助手配置」新增 `aiConfig.models` 多模型切换列表字段（逗号/换行解析去重、随预设与初始配置同步、应用后弹窗标题栏可切换模型），更新 AI 配置分组标题/副标题/搜索关键词、快捷指令模板变量说明（修复 Vue 模板中未转义 `{{ selection }}` 被当作插值的问题，使用 `v-pre` 保留字面量）与快捷指令管理字段说明；「示例内容与快捷操作」补充插入图片 / 插入视频 / 插入文件按钮；「回调与解析」说明覆盖文件卡片编辑；`tests/walk-chrome.mjs` 增加工具栏视频/AI 选项、models 应用、快捷指令管理字段、媒体快捷按钮断言（40/40）。
 - 2026-12-30：弹窗顶栏 Token 标签去掉「文档」字样——文档估算改为 `~Nk tokens`（格式 `~9 tokens · ~32k tokens`），完整明细仍在 title 悬浮提示。
@@ -429,7 +430,7 @@ vitest.config.ts / .oxlintrc.json
 - 2026-12-29：Playground 主题示例补全与扩展——修复 `pg-theme-aurora` / `pg-theme-sakura` 未覆盖变量导致未适配（暗色极光下大纲侧栏 `--ink-outline-bg` 仍为浅色 `#fafbfc`、代码头/边框/语言色、表格头/边框、文章分割线、引用文字色、语义 success/warning/danger、完整 15 种 callout 与阴影/遮罩未覆盖等），两套主题补齐完整变量集（含暗色阴影/backdrop/overlay/ai 阴影）；新增 3 套完整自定义示例主题 `pg-theme-forest`（森绿浅色）、`pg-theme-sunset`（暖阳暖纸）、`pg-theme-violet`（紫夜深色），均覆盖核心色/语义色/代码/表格/引用/标注/语法高亮/大纲/阴影等 71–77 个变量；Playground 主题列表更新为 6 项并同步搜索关键词与 feature-demo 文案。
 - 2026-12-29：文档与技能整理——重写 API 文档结构（`docs/api/index.md` 导航/导出分类速查；`editor.md`/`element.md` 按类别表格化并补齐缺失方法/差异；`types.md` 补充 `InkMarkUploadContext/Handler`/`InkMarkEditorApi`；`renderer.md` 增加导出速查与类型/视频元素说明，全部 152 个导出符号均在 API 文档中出现）；完善用户向 `skills/ink-mark/SKILL.md`（触发场景/媒体上传进度/常用编程 API/默认主题描述修正）与 references（配置事件修正 + 媒体上传示例、右键菜单与 AI 配置条件、插件编辑器 API 列表、默认主题配色）；首页新增 Markdown 扩展开（#extensions）与使用场景大节（#scenarios），修正「内置深浅两套主题」等不准确文案并更新 KPI/更新日志/导航；开发 skill 补充 4.10 AI 与媒体上传子系统与 API 文档规范。
 - 2026-12-27：初始化本技能，整理项目结构、技术框架、构建/验证命令、文档站布局注意事项与维护规则；记录 Playground 顶栏重设计。技能迁移至项目级 `.agents/skills/ink-mark-dev/` 存储，不进入全局配置。评审后修正缓存描述（有界 FIFO 而非 LRU）并补充 `playwright-core` 未在 devDependencies 声明的现状。
-- 2026-12-27：按架构评审路线图完成全量改进——新增 `core/options.ts`（配置校验）、`core/plugin-host.ts`、`core/search-controller.ts`、`core/ai-controller.ts`、`ui/focus-trap.ts`、`utils/styles.ts`（构造样式表）、`utils/ssr.ts`；`addMarkdownPlugin` 按实例隔离可卸载；插件清理幂等；生命周期保存完整配置；SSR 安全基类与 `customElements` 守卫；命令 `mutating` 只读元数据；选项只读封装；阅读渲染串行化与按需刷新；Playwright/Vitest/oxlint/CI 补齐，新增 `inkmark/renderer` 子路径与单测、parity e2e；文档/README/Playground 死样式与版本注入同步更新。
+- 2026-12-27：按架构评审路线图完成全量改进——新增 `core/options.ts`（配置校验）、`core/plugin-host.ts`、`core/search-controller.ts`、`core/ai-controller.ts`、`ui/focus-trap.ts`、`utils/styles.ts`（构造样式表）、`utils/ssr.ts`；`addMarkdownPlugin` 按实例隔离可卸载；插件清理幂等；生命周期保存完整配置；SSR 安全基类与 `customElements` 守卫；命令 `mutating` 只读元数据；选项只读封装；阅读渲染串行化与按需刷新；Playwright/Vitest/oxlint/CI 补齐，新增 `inkmark-editor/renderer` 子路径与单测、parity e2e；文档/README/Playground 死样式与版本注入同步更新。
 - 2026-12-27：完成第二轮优化——统一 toggle 走 configure 并修 aiConfig 浅比较；子组件样式全部切换共享构造样式表；Playground 演示文档外置 + CSS 外置 + 类型化 + VersionBadge + sr-only h1；拆分 widgets/commands/live-preview/editor 控制器；消除所有类型 `any` 与新增 reportError；markdown-it 类型化；DOMPurify FORBID_TAGS/ATTR 加固 + 安全回归测试；命令/块操作/tidy/context-menu 单测（39 个）与覆盖率阈值；e2e 新增 ux/a11y、性能基线；publint/attw/check:docs/prepublishOnly/CI 覆盖率与发包校验；同步用户向 skills/ink-mark 文档；可访问性修复至 axe 0 违规。
 - 2026-12-27：清理外部参考信息——删除本地参考二进制目录；全仓库移除第三方参考命名与文档引用（icons 常量改名为 TOOLBAR_ICON_PATHS，文档演示链接改为 InkMark 仓库）；.gitignore 忽略 scripts/ 并移除旧二进制目录条目。
 - 2026-12-27：修复章节刻度与内容区重叠——增加刻度专用左右留白槽位、刻度容器下移到工具栏下方、窄容器（<480px）自动隐藏刻度并取消留白，补充 e2e 布局断言。
@@ -494,7 +495,7 @@ vitest.config.ts / .oxlintrc.json
 - 2026-12-28：支持百万字大文档流畅加载/编辑——块级 Widget 视口窗口化 + 描述符缓存、大纲/刻度海量标题虚拟化与事件委托、阅读模式分块渐进渲染（content-visibility + 高度估算校准 + 按帧让出）、大文档大纲/统计延后刷新与文本扫描优化；新增 `markdown-chunks` 工具与单测、`walk-large-doc.mjs` e2e，实测 105 万字符 `setValue` ≈40ms、连续输入 ≈8–15ms、阅读切换立即返回且无秒级长任务。
 - 2026-12-28：工具栏视觉再优化——宽度跟随内容并居中（消除右侧大片空白）、移除视图分组右推、分隔线与 accessory 间距统一、阴影进一步柔化（透明度 ≤0.05）、YAML 图标与文件图标区分；同步更新 walk-toolbar-layout 与文档/skill。
 - 2026-12-28：文档站全站统一为首页冷色调——VitePress 文档主题（custom.css）由暖纸米白/墨绿改为冷白板岩灰/钴蓝；Playground 工作区与设置入口改冷调；首页内嵌编辑器改用新的 `ink-theme-home-light` / `ink-theme-home-dark` 冷调主题并同步首页窗口/对比区配色与文案；首页 Hero 编辑器与首页风格一致。
-- 2026-12-28：新增纯展示阅读器 `inkmark/reader`（`createReader` / `<ink-mark-reader>`）——独立按需加载、复用阅读模式渲染与点击交互、支持实时联动大纲（内部滚动/窗口滚动）、大纲样式通过 CSS 变量 + `::part()` + `customCss`/`addStyle` + `outline.render` + light DOM `slot="outline"` 灵活定制；抽取共享 `reading.css` / `reading-document.ts` / `reading-interactions.ts`，新增 `walk-reader.mjs` 与文档/用户 skill/API 文档。
+- 2026-12-28：新增纯展示阅读器 `inkmark-editor/reader`（`createReader` / `<ink-mark-reader>`）——独立按需加载、复用阅读模式渲染与点击交互、支持实时联动大纲（内部滚动/窗口滚动）、大纲样式通过 CSS 变量 + `::part()` + `customCss`/`addStyle` + `outline.render` + light DOM `slot="outline"` 灵活定制；抽取共享 `reading.css` / `reading-document.ts` / `reading-interactions.ts`，新增 `walk-reader.mjs` 与文档/用户 skill/API 文档。
 - 2026-12-28：工具栏解决「还是左右拉通」：默认按钮 28px→24px、按钮间距 1px、分隔线 18px/左右 3px、条内边距 8px、容器查询 22px/20px，1440px 工具条总宽约 805px 居中（窄于正文 820px）；同步更新 walk-toolbar-layout / walk-styles / walk-theme-layout 与文档/skill。
 - 2026-12-28：工具栏长度改为 100% 全宽（宿主 10px 留白内），新增 `.toolbar-group` 分组容器并以 `space-between` 均匀铺满整行避免右侧空白；按钮保持 24px 紧凑规格，同步更新 walk-toolbar-layout 与文档/skill。
 - 2026-12-28：工具栏最终形态——全宽 100% 悬浮条 + `.toolbar-group { display: contents }` 让按钮/分隔线整体 `space-between` 均匀铺开（消除分组大空洞与右侧空白）；新增 `toolbarIconSvg` 统一 18px/24 viewBox/1.8 描边并归一化回退图标，live/source/reading 图标统一且语义区分（眼睛 / `</>` / 书本）；同步 walk-toolbar-layout 与文档/skill。
@@ -554,7 +555,7 @@ vitest.config.ts / .oxlintrc.json
 - 2026-12-28：所有内容块统一改为小圆角（默认 6px）——新增 `--ink-block-radius: 6px`，引用/标注/代码/视频/表格变量默认值与 editor/reading CSS 硬编码 8/10/12px 全部收敛到 6px（块内按钮/源码条 4px），文件卡片/图标、TOC、Frontmatter、嵌入、图片、图表预览同步；更新本文档与 `docs/guide/themes.md`/用户 skill 变量说明，`walk-video-block` 增加 6px 圆角断言。
 - 2026-12-28：修复阅读模式图片/嵌入卡片样式——嵌入卡片宽度限制为 `min(calc(100% - 56px), var(--ink-content-width, 820px))` 与正文对齐；`.ink-embed-image` 居中对齐并取消图片拉伸（width/height auto + max-width 100% + max-height min(460px,60vh)），小图不放大、大图等比缩放；新增 `tests/walk-reading-image.mjs` 并加入 `test:e2e`，同步文档与 skill。
 - 2026-12-28：新增自定义内容块插件 API `ctx.registerCustomBlock()`（`InkMarkCustomBlockDefinition` / 渲染上下文类型、`createCustomBlockWidget`、共享 `utils/custom-block.ts` 匹配与清洗放行收集、markdown-it `ink_custom_block` 规则与 DOMPurify 放行、大文档分块偏移与不拆块、块操作整块识别/单手柄、样式 `.ink-custom-block`）；`createMarkdownRenderer(plugins?, customBlocks?)` 增加可选第二参数；新增 `tests/unit/custom-block.test.ts` 与 `tests/walk-custom-block.mjs` 并加入 `test:e2e`，同步文档/README/用户 skill/开发 skill。
-- 2026-12-28：纯展示阅读器支持自定义内容块——`InkMarkReaderOptions.customBlocks`（校验去重、动态 configure 重建 renderer/清洗放行/分块规则）；`InkMarkCustomBlockRenderContext.editor` 改为可选（reader 为 undefined、readOnly=true、update 忽略、refresh 重渲）；`inkmark/reader` 透传导出三个自定义块类型；新增 `tests/walk-reader-custom-block.mjs`（7 项）加入 `test:e2e`，同步 docs/guide/reader.md、docs/api/reader.md、plugins.md、types.md、README 与用户 skill。
+- 2026-12-28：纯展示阅读器支持自定义内容块——`InkMarkReaderOptions.customBlocks`（校验去重、动态 configure 重建 renderer/清洗放行/分块规则）；`InkMarkCustomBlockRenderContext.editor` 改为可选（reader 为 undefined、readOnly=true、update 忽略、refresh 重渲）；`inkmark-editor/reader` 透传导出三个自定义块类型；新增 `tests/walk-reader-custom-block.mjs`（7 项）加入 `test:e2e`，同步 docs/guide/reader.md、docs/api/reader.md、plugins.md、types.md、README 与用户 skill。
 - 2026-12-28：将图片块从拼图改为单张照片（移除 gallery/拼图语法、布局编辑与相关测试/样式/文档）：悬停编辑/源码按钮与视频块一致；编辑弹窗居中覆盖图片块（标题 + 图片地址 + 校验 + 取消/在文中编辑/应用），配置 `uploadImage` 时显示自定义本地上传并回填返回链接；插入对话框改为单图（标题/地址/预览/上传，留空占位），未配置上传时隐藏上传按钮；新增 `tests/unit/image-block.test.ts` 并重写 `tests/walk-image-block.mjs`。
 - 2026-12-29：编辑模式（实时预览）不再打开图片灯箱——行内 `ImageWidget` 移除 `data-ink-lightbox` 与灯箱点击（恢复点击进入源码编辑），独立成行图片块 `ImageBlockWidget` 不设置 `data-ink-lightbox`/不注册点击灯箱、编辑态 cursor default（保留悬停编辑/源码按钮与空占位编辑弹窗）；灯箱仅在阅读模式与纯展示阅读器（`data-ink-lightbox` 由阅读渲染输出）生效。
 - 2026-12-29：图片语法改回标准 Markdown `![描述](图片地址)`，移除 `@image[...]` 指令与自定义阅读 figure/block rule——独立成行图片在实时预览仍渲染为可像视频块一样编辑的 `.ink-image-block` Widget（`IMAGE_LINE_RE` + `parseMarkdownImageLine` + `isInsideFencedCode` 跳过代码围栏），段落内图片保持行内 `ImageWidget`；阅读模式/纯展示阅读器直接走标准 markdown-it image rule（`img.ink-image[data-ink-lightbox]`，空地址 `.ink-image-empty-inline` 占位）；插入弹窗/编辑弹窗/上传/灯箱行为保持不变，`walk-image-block` 21 项与 `image-block` 单测 7 项通过，文档/README/用户 skill 同步。

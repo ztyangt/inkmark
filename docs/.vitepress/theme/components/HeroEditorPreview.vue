@@ -51,7 +51,7 @@ let editorEl: any = null;
 
 onMounted(async () => {
   try {
-    await import('inkmark');
+    await import('inkmark-editor');
     const el = editorRef.value as any;
     if (!el) return;
     editorEl = el;

@@ -1,5 +1,5 @@
 ---
-description: '安装 inkmark，并在原生 HTML、Vue 3、React 等项目中快速接入 InkMark 编辑器。'
+description: '安装 inkmark-editor，并在原生 HTML、Vue 3、React 等项目中快速接入 InkMark 编辑器。'
 ---
 
 # 快速上手
@@ -7,19 +7,19 @@ description: '安装 inkmark，并在原生 HTML、Vue 3、React 等项目中快
 ## 安装
 
 ```bash
-npm install inkmark
+npm install inkmark-editor
 ```
 
-`inkmark` 是一个纯 ESM 包，内置完整样式（Shadow DOM 内联 CSS），无需额外引入 CSS 文件即可运行。如需单独复用主题变量，也可以：
+`inkmark-editor` 是一个纯 ESM 包，内置完整样式（Shadow DOM 内联 CSS），无需额外引入 CSS 文件即可运行。如需单独复用主题变量，也可以：
 
 ```js
-import 'inkmark/themes.css';
+import 'inkmark-editor/themes.css';
 ```
 
 除主入口外，包还提供两个子路径入口：
 
-- `inkmark/reader`：纯展示阅读器（不含 CodeMirror，适合文章页 / 预览按需加载），见 [纯展示阅读器 Reader](/guide/reader)；
-- `inkmark/renderer`：仅需 Markdown → HTML 时使用的渲染器入口，见 [渲染器与工具函数](/api/renderer)。
+- `inkmark-editor/reader`：纯展示阅读器（不含 CodeMirror，适合文章页 / 预览按需加载），见 [纯展示阅读器 Reader](/guide/reader)；
+- `inkmark-editor/renderer`：仅需 Markdown → HTML 时使用的渲染器入口，见 [渲染器与工具函数](/api/renderer)。
 
 ## 在原生 HTML 中使用
 
@@ -37,7 +37,7 @@ import 'inkmark/themes.css';
     <ink-mark id="editor" theme="ink-theme-default"></ink-mark>
 
     <script type="module">
-      import 'inkmark';
+      import 'inkmark-editor';
 
       const editor = document.querySelector('#editor');
       editor.value = `# Hello InkMark
@@ -61,8 +61,8 @@ import 'inkmark/themes.css';
 
 ```vue
 <script setup lang="ts">
-import 'inkmark';
-import type { InkMarkElement } from 'inkmark';
+import 'inkmark-editor';
+import type { InkMarkElement } from 'inkmark-editor';
 import { ref, onMounted } from 'vue';
 
 const editorRef = ref<InkMarkElement>();
@@ -87,7 +87,7 @@ onMounted(() => {
 ### React
 
 ```tsx
-import 'inkmark';
+import 'inkmark-editor';
 import { useEffect, useRef } from 'react';
 
 export function App() {

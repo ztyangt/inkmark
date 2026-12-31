@@ -240,7 +240,7 @@ export function createEditor(options: Partial<InkMarkOptions>) {
 
 ```bash
 # 安装并启动文档站
-npm install inkmark
+npm install inkmark-editor
 npm run docs:dev
 ```
 

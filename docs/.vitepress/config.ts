@@ -9,7 +9,7 @@ const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 export default defineConfig({
   lang: 'zh-CN',
   title: 'InkMark',
-  description: 'inkmark — 基于标准 Markdown 扩展的可嵌入编辑器（TypeScript + CodeMirror 6 + Web Components）',
+  description: 'inkmark-editor — 基于标准 Markdown 扩展的可嵌入编辑器（TypeScript + CodeMirror 6 + Web Components）',
   base,
   cleanUrls: true,
   lastUpdated: true,
@@ -39,7 +39,7 @@ export default defineConfig({
     ],
     resolve: {
       alias: {
-        'inkmark': fileURLToPath(new URL('../../src/index.ts', import.meta.url)),
+        'inkmark-editor': fileURLToPath(new URL('../../src/index.ts', import.meta.url)),
       },
     },
   },

@@ -11,7 +11,7 @@ description: 'InkMarkEditor 控制器类的构造、属性、方法与事件总�
 ## 构造与属性
 
 ```ts
-import { InkMarkEditor } from 'inkmark';
+import { InkMarkEditor } from 'inkmark-editor';
 
 const host = document.createElement('div');
 document.body.appendChild(host);

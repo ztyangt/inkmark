@@ -135,7 +135,7 @@ editor.registerPlugin({
 
 - 实时预览外层包裹 `<div class="ink-custom-block" data-custom-block="<name>">`，阅读模式同样包裹；内部事件会阻止冒泡，请把事件监听绑定在 `render` 返回的元素上。
 - 自定义块只匹配顶层；含空行的多行块会作为完整块参与块手柄/拖拽/上移/下移/复制/删除/选中。
-- 纯展示阅读器 `inkmark/reader` 没有插件 `install(ctx)` 流程，但可在 `createReader(container, { customBlocks: [def] })` / `reader.configure({ customBlocks })` 中传入同一份 `InkMarkCustomBlockDefinition` 来识别并渲染自定义块；reader 中 `mode='reading'`、`readOnly=true`、`editor=undefined`、`update()` 忽略、`refresh()` 重新渲染当前内容，`renderReading` 优先、`render` 回退会被序列化为 `outerHTML`。
+- 纯展示阅读器 `inkmark-editor/reader` 没有插件 `install(ctx)` 流程，但可在 `createReader(container, { customBlocks: [def] })` / `reader.configure({ customBlocks })` 中传入同一份 `InkMarkCustomBlockDefinition` 来识别并渲染自定义块；reader 中 `mode='reading'`、`readOnly=true`、`editor=undefined`、`update()` 忽略、`refresh()` 重新渲染当前内容，`renderReading` 优先、`render` 回退会被序列化为 `outerHTML`。
 
 ## 命令对象
 

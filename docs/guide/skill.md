@@ -1,5 +1,5 @@
 ---
-description: '使用 inkmark 包内置的 AI Skill（skills/ink-mark）让 AI 工具准确生成主题、配置与插件代码。'
+description: '使用 inkmark-editor 包内置的 AI Skill（skills/ink-mark）让 AI 工具准确生成主题、配置与插件代码。'
 ---
 
 # 内置 Skill 使用指南
@@ -17,7 +17,7 @@ skills/ink-mark/
     ├── configuration.md           # 全部配置选项、HTML 属性、事件
     ├── commands.md                # 内置命令 id、斜杠命令、快捷键
     ├── plugins.md                 # 插件/命令/斜杠命令/markdown-it 扩展写法
-    ├── reader.md                  # 纯展示阅读器（inkmark/reader）配置、大纲定制与样式变量
+    ├── reader.md                  # 纯展示阅读器（inkmark-editor/reader）配置、大纲定制与样式变量
     └── ai-config.md               # AI 配置、Provider 示例、事件
 ```
 
@@ -27,7 +27,7 @@ skills/ink-mark/
 
 **方式一：从 node_modules 复制（推荐）**
 
-项目安装 `inkmark` 后：
+项目安装 `inkmark-editor` 后：
 
 ```bash
 mkdir -p .claude/skills        # Claude Code / OpenCode / 其他兼容工具
@@ -52,7 +52,7 @@ cp -R node_modules/inkmark/skills/ink-mark .claude/skills/ink-mark
 - “把当前页面的 InkMark 编辑器改成双栏布局：左侧 240px 目录，右侧内容区限宽 720px，字体用霞鹜文楷”
 - “给 InkMark 主题加一个 callout danger 红色 `#e5484d`，并把 `--ink-selection` 调成淡紫”
 - “给图片 / 文件 / 视频接上各自的上传接口，返回 OSS 链接并在对话框里显示上传进度”
-- “用 `inkmark/reader` 做一个纯展示文档页，右侧带实时联动大纲和自定义内容块”
+- “用 `inkmark-editor/reader` 做一个纯展示文档页，右侧带实时联动大纲和自定义内容块”
 
 AI 会按照 Skill 中的流程：
 

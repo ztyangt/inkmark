@@ -1,11 +1,11 @@
 <p align="center"><img src="docs/public/logo.svg" width="88" height="88" alt="InkMark logo" /></p>
 
-# InkMark · `inkmark`
+# InkMark · `inkmark-editor`
 
 > 基于 **TypeScript + Vite 8 + CodeMirror 6 + Web Components** 的 Markdown 编辑器。
 > 在**标准 Markdown** 之上扩展标注、文件卡片、视频块、图片块、公式、Mermaid 图表、双链/嵌入、表情指令等语法，一套组件同时支持：所见即所得（实时预览）/ 源码 / 阅读三模式、数学公式、Mermaid、代码高亮、所见即所得表格、块操作、双链胶囊、标注、文件卡片（文件分享下载与弹窗编辑）、视频块、脚注、中文排版、搜索替换、命令面板、斜杠命令、AI 助手、多主题 CSS 变量与插件扩展。
 
-[![npm](https://img.shields.io/badge/npm-inkmark-cb3837)](https://www.npmjs.com/package/inkmark)
+[![npm](https://img.shields.io/badge/npm-inkmark-editor-cb3837)](https://www.npmjs.com/package/inkmark-editor)
 [![GitHub](https://img.shields.io/badge/GitHub-ztyangt%2Finkmark-181717?logo=github)](https://github.com/ztyangt/inkmark)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
@@ -41,7 +41,7 @@
 ## 📦 安装
 
 ```bash
-npm install inkmark
+npm install inkmark-editor
 ```
 
 > 依赖（CodeMirror、KaTeX、Mermaid、markdown-it、highlight.js、DOMPurify 等）会作为普通依赖自动安装；主入口构建产物约 188 KB（gzip，未含按需加载的依赖）。
@@ -50,16 +50,16 @@ npm install inkmark
 
 | 入口 | 内容 | 使用场景 |
 |---|---|---|
-| `inkmark` | 完整编辑器 `<ink-mark>`、控制器、插件系统与全部类型 | 完整 Markdown 编辑器 |
-| `inkmark/renderer` | 仅 Markdown → HTML 渲染器与解析工具，不注册自定义元素 | 服务端 / 轻量渲染 |
-| `inkmark/reader` | 纯展示阅读器 `createReader` / `<ink-mark-reader>`，不包含 CodeMirror | 展示页、预览页按需加载 |
-| `inkmark/themes.css` | 默认主题 `ink-theme-default` 的 CSS 变量 | 独立引入主题样式 |
+| `inkmark-editor` | 完整编辑器 `<ink-mark>`、控制器、插件系统与全部类型 | 完整 Markdown 编辑器 |
+| `inkmark-editor/renderer` | 仅 Markdown → HTML 渲染器与解析工具，不注册自定义元素 | 服务端 / 轻量渲染 |
+| `inkmark-editor/reader` | 纯展示阅读器 `createReader` / `<ink-mark-reader>`，不包含 CodeMirror | 展示页、预览页按需加载 |
+| `inkmark-editor/themes.css` | 默认主题 `ink-theme-default` 的 CSS 变量 | 独立引入主题样式 |
 
 ```ts
-import 'inkmark'; // 注册 <ink-mark>
-import { renderMarkdown } from 'inkmark/renderer';
-import { createReader } from 'inkmark/reader';
-import 'inkmark/themes.css';
+import 'inkmark-editor'; // 注册 <ink-mark>
+import { renderMarkdown } from 'inkmark-editor/renderer';
+import { createReader } from 'inkmark-editor/reader';
+import 'inkmark-editor/themes.css';
 ```
 
 详细入口说明见 [API 总览](docs/api/index.md)，纯展示场景见 [Reader 文档](docs/guide/reader.md)。
@@ -72,7 +72,7 @@ import 'inkmark/themes.css';
 <ink-mark id="editor" theme="ink-theme-default" style="--ink-height: 600px"></ink-mark>
 
 <script type="module">
-  import 'inkmark';
+  import 'inkmark-editor';
 
   const editor = document.querySelector('#editor');
   editor.value = '# Hello InkMark\n\n开始写作吧！';
@@ -87,7 +87,7 @@ Web Component 可以直接作为自定义标签使用，监听 `ink:*` 原生 DO
 
 ```tsx
 // React 示例
-import 'inkmark';
+import 'inkmark-editor';
 import { useEffect, useRef } from 'react';
 
 export function Editor() {
@@ -136,7 +136,7 @@ editor.configure({ theme: 'ink-theme-default' });
 默认主题的变量定义见 `src/styles/themes.css`；每个自定义主题 class 下的变量彼此独立，切换 class 即刻更新；也可以直接引入导出的主题变量文件：
 
 ```js
-import 'inkmark/themes.css';
+import 'inkmark-editor/themes.css';
 ```
 
 每个界面块（工具栏、大纲、章节刻度、页脚、搜索、命令面板、AI 助手、斜杠菜单、弹窗、右键菜单、块手柄、内容块）都有按块分组的 `--ink-*` 变量。还支持通过 `customCss` 或运行时 `addStyle(css, target?)` 注入样式（同时覆盖主 Shadow DOM 与全部子组件 Shadow DOM）：
@@ -362,12 +362,12 @@ npm run pack:check     # 检查发布包内容
 npm run publish:npm    # 发布到 npm（需先 npm login；prepublishOnly 会自动跑全部检查与包校验）
 ```
 
-> 仅需 Markdown 渲染能力时可按需引入 `inkmark/renderer`（不注册自定义元素）：`import { renderMarkdown, createMarkdownRenderer } from 'inkmark/renderer'`。
+> 仅需 Markdown 渲染能力时可按需引入 `inkmark-editor/renderer`（不注册自定义元素）：`import { renderMarkdown, createMarkdownRenderer } from 'inkmark-editor/renderer'`。
 >
-> 需要在展示页/预览界面**纯展示已编辑内容**（含实时联动大纲、可完全定制大纲样式、按需加载、自定义内容块 `customBlocks`）时使用独立的 `inkmark/reader` 入口：`const { createReader } = await import('inkmark/reader')`，见 [纯展示阅读器 Reader](docs/guide/reader.md)。
+> 需要在展示页/预览界面**纯展示已编辑内容**（含实时联动大纲、可完全定制大纲样式、按需加载、自定义内容块 `customBlocks`）时使用独立的 `inkmark-editor/reader` 入口：`const { createReader } = await import('inkmark-editor/reader')`，见 [纯展示阅读器 Reader](docs/guide/reader.md)。
 > 项目级开发规范见 `.agents/skills/ink-mark-dev/SKILL.md`（改动源码/架构/文档站后需同步更新）。
 
-> VitePress 首页与 `/playground/` Playground 体验页通过 `inkmark` 别名直接加载 `src/index.ts`（仅客户端动态导入，SSR 安全），修改组件源码后文档站点会热更新。
+> VitePress 首页与 `/playground/` Playground 体验页通过 `inkmark-editor` 别名直接加载 `src/index.ts`（仅客户端动态导入，SSR 安全），修改组件源码后文档站点会热更新。
 
 ## 📁 项目结构
 

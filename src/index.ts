@@ -1,10 +1,10 @@
 /**
- * inkmark 公共入口
+ * inkmark-editor 公共入口
  * 使用：
- *   import 'inkmark';
+ *   import 'inkmark-editor';
  *   <ink-mark theme="ink-theme-default" value="# Hello"></ink-mark>
  * 或按需使用 JS API：
- *   import { InkMarkElement, InkMarkEditor } from 'inkmark';
+ *   import { InkMarkElement, InkMarkEditor } from 'inkmark-editor';
  */
 // 先注册所有内部子组件，再注册主元素 <ink-mark>
 import './elements/ink-toolbar';

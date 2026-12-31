@@ -325,7 +325,7 @@ interface InkMarkEventMap {
 }
 ```
 
-## 阅读器类型（`inkmark/reader`）
+## 阅读器类型（`inkmark-editor/reader`）
 
 从阅读器入口单独导出，详见 [纯展示阅读器 API](/api/reader) 与 [纯展示阅读器指南](/guide/reader)。
 
@@ -401,7 +401,7 @@ interface InkMarkReaderOptions {
 | `InkMarkStyleTarget` | `types` | `addStyle` 的样式作用域（界面块） |
 | `InkMarkFooterItem` / `InkMarkFooterItemKey` / `InkMarkFooterRenderContext` | `types` | 页脚自定义项与内置项 |
 | `InkMarkEmojiGroup` / `InkMarkEmojiItem` | `types` | 通过 `emojiGroups` 注入的外部图片表情包分组与条目 |
-| `InkMarkCustomBlockDefinition` / `InkMarkCustomBlockMatchContext` / `InkMarkCustomBlockRenderContext` | `types` | 自定义内容块定义、行匹配上下文与渲染上下文（`inkmark/reader` 也透传导出；reader 通过 `customBlocks` 选项渲染） |
+| `InkMarkCustomBlockDefinition` / `InkMarkCustomBlockMatchContext` / `InkMarkCustomBlockRenderContext` | `types` | 自定义内容块定义、行匹配上下文与渲染上下文（`inkmark-editor/reader` 也透传导出；reader 通过 `customBlocks` 选项渲染） |
 | `InkMarkUploadContext` / `InkMarkUploadHandler` | `types` | 图片 / 文件 / 视频上传回调上下文（含 `onProgress`）与回调签名 |
 | `InkMarkSearchOptions` | `types` | 搜索 / 替换相关配置（见 `InkMarkEditorApi`） |
 

@@ -222,7 +222,7 @@ editor.configure({
 默认内置 `openai` Provider，覆盖任何 OpenAI `/chat/completions` 兼容协议（OpenAI、Ollama、DeepSeek、兼容网关等）。如需接入 Anthropic / Gemini 等非 OpenAI 协议，可注册自定义 Provider 适配器，无需修改编辑器内部代码：
 
 ```ts
-import { registerAiProvider, type InkMarkAiProvider } from 'inkmark';
+import { registerAiProvider, type InkMarkAiProvider } from 'inkmark-editor';
 
 const myProvider: InkMarkAiProvider = {
   async chat(request) {

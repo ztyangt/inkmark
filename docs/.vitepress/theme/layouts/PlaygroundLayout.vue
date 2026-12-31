@@ -5,7 +5,7 @@
  * - 仅在客户端 onMounted 动态导入库，SSR 阶段只输出骨架结构
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef } from 'vue';
-import type { InkMarkElement, InkMarkAiPrompt, InkMarkEmojiGroup } from 'inkmark';
+import type { InkMarkElement, InkMarkAiPrompt, InkMarkEmojiGroup } from 'inkmark-editor';
 import { withBase } from 'vitepress';
 import demoMarkdown from '../data/feature-demo.md?raw';
 import meetingMarkdown from '../data/meeting-demo.md?raw';
@@ -989,7 +989,7 @@ function installPlugin() {
 
 onMounted(async () => {
   try {
-    await import('inkmark');
+    await import('inkmark-editor');
     await nextTick();
     const el = editorRef.value as any;
     if (!el) return;
@@ -1820,7 +1820,7 @@ onBeforeUnmount(() => {
     </button>
 
     <footer class="pg-footer">
-      <span>InkMark Playground · <code>inkmark</code></span>
+      <span>InkMark Playground · <code>inkmark-editor</code></span>
       <span>MIT © 2026 ztyangt</span>
     </footer>
   </div>

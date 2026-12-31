@@ -38,7 +38,7 @@ editor.configure({ theme: 'ink-theme-default', outline: false, typewriter: true 
 ### 3. 初始化时传入完整配置
 
 ```js
-import 'inkmark';
+import 'inkmark-editor';
 
 const el = document.querySelector('ink-mark');
 el.configure({

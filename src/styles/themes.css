@@ -15,7 +15,7 @@
  * 3. 每个主题 class 的变量作用域彼此独立；切换 class 会立即生效。
  *    （theme 会同时加在宿主 <ink-mark> 与内部根容器 .ink-root 上）
  * 4. 也可以只覆盖部分变量，其余变量使用各组件中的 fallback 值。
- * 5. 此文件同时内联在组件 Shadow DOM 中，并通过 `inkmark/themes.css` 导出。
+ * 5. 此文件同时内联在组件 Shadow DOM 中，并通过 `inkmark-editor/themes.css` 导出。
  */
 
 /* ================================================================== */

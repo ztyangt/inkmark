@@ -1,5 +1,5 @@
 /**
- * 文档导出校验：扫描 docs/**\/*.md 中 `import { ... } from 'inkmark'` / `'inkmark/renderer'`
+ * 文档导出校验：扫描 docs/**\/*.md 中 `import { ... } from 'inkmark-editor'` / `'inkmark-editor/renderer'`
  * 的代码片段，确认引用的符号都真实存在于对应源码模块导出中，防止 API 文档与源码漂移。
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -37,16 +37,16 @@ function collectExports(file) {
 }
 
 const entries = {
-  'inkmark': collectExports(path.join(root, 'src/index.ts')),
-  'inkmark/renderer': collectExports(path.join(root, 'src/renderer/markdown.ts')),
-  'inkmark/reader': collectExports(path.join(root, 'src/reader/index.ts')),
+  'inkmark-editor': collectExports(path.join(root, 'src/index.ts')),
+  'inkmark-editor/renderer': collectExports(path.join(root, 'src/renderer/markdown.ts')),
+  'inkmark-editor/reader': collectExports(path.join(root, 'src/reader/index.ts')),
 };
 
 const problems = [];
 let checked = 0;
 for (const file of walk(path.join(root, 'docs'), '.md')) {
   const content = readFileSync(file, 'utf8');
-  for (const m of content.matchAll(/import\s+(?:type\s+)?\{([\s\S]*?)\}\s+from\s+['"](inkmark(?:\/renderer|\/reader)?)['"]/g)) {
+  for (const m of content.matchAll(/import\s+(?:type\s+)?\{([\s\S]*?)\}\s+from\s+['"](inkmark-editor(?:\/renderer|\/reader)?)['"]/g)) {
     const moduleName = m[2];
     const exportsSet = entries[moduleName];
     const importsBlock = m[1].replace(/\/\/[^\n]*/g, '');

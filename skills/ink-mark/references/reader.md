@@ -1,9 +1,9 @@
-# 纯展示阅读器（`inkmark/reader`）
+# 纯展示阅读器（`inkmark-editor/reader`）
 
 纯展示场景按需动态加载，不引入 CodeMirror 编辑器：
 
 ```js
-const { createReader } = await import('inkmark/reader');
+const { createReader } = await import('inkmark-editor/reader');
 const reader = createReader('#article', {
   content: markdown,
   theme: 'ink-theme-default',
@@ -12,7 +12,7 @@ const reader = createReader('#article', {
 await reader.whenRendered();
 ```
 
-也可直接使用标签：先 `await import('inkmark/reader')`（导入即自动注册，或调用 `registerReaderElement()`），然后 `document.querySelector('ink-mark-reader').configure({ content, outline })`。
+也可直接使用标签：先 `await import('inkmark-editor/reader')`（导入即自动注册，或调用 `registerReaderElement()`），然后 `document.querySelector('ink-mark-reader').configure({ content, outline })`。
 
 ## 关键 API
 
@@ -27,7 +27,7 @@ await reader.whenRendered();
 纯展示阅读器没有插件 `install(ctx)` 流程，但可通过 `customBlocks` 传入与编辑器插件相同的 `InkMarkCustomBlockDefinition` 列表（可共用同一份定义模块）：
 
 ```js
-const { createReader } = await import('inkmark/reader');
+const { createReader } = await import('inkmark-editor/reader');
 const reader = createReader('#article', {
   content: markdown, // 含 :::card 标题 ... ::: 等内容
   customBlocks: [cardBlock], // { name, match, endLine?, cursorSensitive?, render?, renderReading?, allowedTags?, allowedAttributes?, destroy? }
@@ -59,4 +59,4 @@ reader.configure({ customBlocks: [] }); // 动态移除，重建 markdown-it 规
 
 - 自定义主题在页面全局 CSS 定义主题 class 的 `--ink-*` 变量后 `reader.configure({ theme: 'my-reader-theme' })` 即可；reader 的默认主题变量声明在 `:host(.ink-theme-default)`，因此宿主内联 `--ink-reader-outline-width` 等变量可直接覆盖默认值。
 - 超过 12 万字符且无脚注/`[TOC]` 的内容复用阅读模式分块渐进渲染；`whenRendered()` 在全部渲染完成后 resolve。
-- 纯 HTML 字符串场景继续使用 `inkmark/renderer`；不要在纯展示页面引入 `inkmark` 主入口。
+- 纯 HTML 字符串场景继续使用 `inkmark-editor/renderer`；不要在纯展示页面引入 `inkmark-editor` 主入口。

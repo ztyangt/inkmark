@@ -1,4 +1,4 @@
-import type { InkMarkEmojiGroup } from 'inkmark';
+import type { InkMarkEmojiGroup } from 'inkmark-editor';
 
 /** 抖音大表情（带名称的插图表情）：图片位于 docs/public/emoji/douyin-large，清单见同目录 manifest.json */
 export const DOUYIN_LARGE_EMOJI_GROUP: InkMarkEmojiGroup = {

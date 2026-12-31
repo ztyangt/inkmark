@@ -1,4 +1,4 @@
-import type { InkMarkEmojiGroup } from 'inkmark';
+import type { InkMarkEmojiGroup } from 'inkmark-editor';
 
 /** 抖音表情包：图片位于 docs/public/emoji/douyin，名称取自抖音 /aweme/v1/web/emoji/list 的 display_name */
 export const DOUYIN_EMOJI_GROUP: InkMarkEmojiGroup = {

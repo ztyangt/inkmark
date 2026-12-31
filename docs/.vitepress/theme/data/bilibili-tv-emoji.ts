@@ -1,4 +1,4 @@
-import type { InkMarkEmojiGroup } from 'inkmark';
+import type { InkMarkEmojiGroup } from 'inkmark-editor';
 
 /** B站小电视（tv_）表情：图片位于 docs/public/emoji/bilibili-tv，名称取自 alt，清单见同目录 manifest.json */
 export const BILIBILI_TV_EMOJI_GROUP: InkMarkEmojiGroup = {
